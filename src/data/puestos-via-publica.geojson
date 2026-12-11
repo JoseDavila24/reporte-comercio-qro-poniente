@@ -1,0 +1,1485 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "EgfIujXNtr5a8DIhv5Ou6mKLT7PDgc8e",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 1",
+        "giro": "Tacos de Mixiote",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49996410974575,
+          20.639253198070577
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "ZFJS5vughMtmVmWqOj40dHe9ldM4iPdw",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 2",
+        "giro": "Flores",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49997140712239,
+          20.63912238739293
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "q0IPIdeiKaARvqkTKb29b13LgD4fFkej",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 3",
+        "giro": "Tacos y gorditas",
+        "organizacion": "Francisco Villa",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49853315302475,
+          20.639345378802304
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "HM0j8PBKIVwOCteD9FSOFaKPXDEAUcfV",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 4",
+        "giro": "Tacos de asada",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.4966223149838,
+          20.640073056424086
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "ZiPZjgmeIhQv0vnI0nAwshGR19R2Jqij",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 5",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49637386109214,
+          20.64020239375853
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "CTIEaMHvcP1dkXAXwfk0gmD16Nywp6SR",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 6",
+        "giro": "Tacos de canasta",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49220574279435,
+          20.641757329612247
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "Pex25Ljm65WgXqqJI0ZBpeULt4c4pdcM",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 7",
+        "giro": "Flores",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49207960480013,
+          20.64179301349897
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "VGJpGzgXdrhbtboqxhC0JMS1VfVmqU7g",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 8",
+        "giro": "Carne y queso",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49191837000348,
+          20.641761796219
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "3dIunvF3ulFcUruVy2ubXI4nOuq3fDO2",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 9",
+        "giro": "Aguas de temporada",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49180508921616,
+          20.641645859997396
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "eWUEA0stx3aJq7nLgnQZ2cFgUraqu7fB",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 10",
+        "giro": "Carnitas",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49176234832096,
+          20.641489036798745
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "rl426mritc7nnt73tV0ZefeVxWlkkbQ4",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 11",
+        "giro": "Tacos de guiso",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49173628686599,
+          20.641425865681327
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "PCXhY13WZBakJaEwbrUbMgK9Us0fh2XI",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 12",
+        "giro": "Tacos de mixiote",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49168242634313,
+          20.641315868403737
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "g9xS1jENj9vqLbob68uqaHVEiqf48dNr",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 13",
+        "giro": "Tacos de asada",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Dejan basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49171752283566,
+          20.641205871044278
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "G705qJXNoyBxRa1PeN2ZtOuemp4VfHyd",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 14",
+        "giro": "Pollos asados",
+        "organizacion": "Queretaro de Arteaga",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Deja basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49113547996076,
+          20.640206173172828
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "RtuYXfK3INSQS3rRlTGXRAkwUf9MKyhL",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 15",
+        "giro": "Tacos de suadero",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Lunes a Viernes",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48992517900393,
+          20.638124246249504
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "V7yOd7yoM86YDwrAq1gz9ejFKrihirCm",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 16",
+        "giro": "Preparados",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48982683997335,
+          20.63820675810608
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "Q3bJ8UeSoUNYfJaKdJGHOqeSRBCW9Hsn",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 17",
+        "giro": "Pan casero",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48972294112923,
+          20.638226833807565
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "ma02vmahu8fodkSHYdNNol8RLeFGZAEI",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 18",
+        "giro": "Tacos de canasta",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48976359743575,
+          20.638137646270508
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "GQ5XJYVYozba85YAOk0QsQ8IrvteDhow",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 19",
+        "giro": "Tacos de canasta",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49028688613097,
+          20.638841923189716
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "8UyZyngQ6o7Xsmj4ZiOYg8vCYs23IJXU",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 20",
+        "giro": "Tostadas y coctel",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49046671025022,
+          20.63919076845781
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "CBi7aXMByeyKoUzY2qxzkffOkWnFJux3",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 21",
+        "giro": "Tacos de canasta",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49056943071102,
+          20.639406695986438
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "sVt8vXFylil8Qv3VJDoxnBboIGpFBIS4",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 22",
+        "giro": "Preparados y botana",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49311270400655,
+          20.64520381263074
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "xX3nwmjiOXceMFMODnV0CvZhqbWXEdKt",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 23",
+        "giro": "Tamales",
+        "organizacion": "Ignacio Zaragoza",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48856380894804,
+          20.63475832040747
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "6BP1vhhz0WdXC1jv1CqiPGsxyZ0d1C0a",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 24",
+        "giro": "Pollos asados",
+        "organizacion": "Queretaro de Arteaga",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Deja basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48388675965994,
+          20.640401612808603
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "GmZrWvsbL3xpJn9LGv9yvVtb604TwIPC",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 25",
+        "giro": "Tacos de bisteck",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47981747339236,
+          20.638520478281492
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "MEXtzh5YiGB6rSkGQwEPAFunHlDRTPLm",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 26",
+        "giro": "Crepas",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Obstruye cajon de estacionamiento"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47987238524419,
+          20.63863878780117
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "THdkvKAlvxeeHZzlkv5PLna0asP0tC9g",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 27",
+        "giro": "Tacos",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Obstruye cajon de estacionamiento"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47992412529766,
+          20.638763033702432
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "hVZn3vw9pJUy7naer99gK8ykntZA52DX",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 28",
+        "giro": "Helados",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48087818976941,
+          20.644403710021734
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "hybCZuLP23DOxqWo9BpmskaUUCsw4UJQ",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 29",
+        "giro": "Comida",
+        "organizacion": "Ignacio Zaragoza",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47880483552716,
+          20.640247268324458
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "bTX4xYfLVs1rjbNHr196I5LgKmfltPX3",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 30",
+        "giro": "Hotdos",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47752786969941,
+          20.639649163844496
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "4sUxp6dthkVLMimEL30GILimSgL21o7r",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 31",
+        "giro": "Elotes",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Lunes, miercoles, jueves, viernes y domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47806455955988,
+          20.64063757417827
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "K9rUdeWQ5ORk9H1ZQzwEu9vzPWEGZX6c",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 32",
+        "giro": "Pollos asados",
+        "organizacion": "Queretaro de Arteaga",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": "Deja basura"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.4807405968279,
+          20.643501141790964
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "p76bdMXbsy7oRdpmQRCch6s1VggkIVre",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 33",
+        "giro": "Dulces",
+        "organizacion": "Ignacio Zaragoza",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48086639470586,
+          20.644328182496224
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "hjTXjD1HaEU6XQVsKLwQW6waxquukfbt",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 34",
+        "giro": "Preparados",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48151466534087,
+          20.64174703778184
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "XLaSDAh9qoj0wuL0KlaS6tXXrAdA24Bu",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 35",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48247536052865,
+          20.641178408796918
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "ag65SwCxFIQ6KYDeH0dnPIDHAoL51U8d",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 36",
+        "giro": "Muebles de madera",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": "Excedido de metraje"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48296607329425,
+          20.645629098188365
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "H4vxCfb28jUSFjRJamv4TRQ4q4EC3dJ7",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 37",
+        "giro": "Tamales",
+        "organizacion": "Ignacio Zaragoza",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49141544771223,
+          20.642089595325515
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "htSYhbaHxw2uax602zZJj9pBtXlW2L8I",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 38",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49167172606111,
+          20.64256930548207
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "QHOZnIxRsl0OcvoP6VBPAhwgs2ViM3Kj",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 39",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48297179767007,
+          20.645901358199012
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "PQeRSpfD9gQxpVaUQncfr7oOZN786svz",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 40",
+        "giro": "Tacos de suadero",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 15:00 a 23:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48293526861737,
+          20.646119639366404
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "NKng8peeR2JJbrh1fizw8BcntO1nMoMK",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 41",
+        "giro": "Tacos de canasta",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48368242592508,
+          20.647800439417622
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "QtW2AiqzQrxiziVrRiyffzNyfIY5C9z4",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 42",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48362193715123,
+          20.647681758201003
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "EYe5t8qzGfFgdCRdcGj92uD9EMMiwBKC",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 43",
+        "giro": "Gorditas de guiso",
+        "organizacion": "28 de Octubre",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48297129069222,
+          20.640742686120475
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "ry1xxPhfi6GmxtzyxPIS5fnyAXsTKyQT",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 44",
+        "giro": "Nieves",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48313894225699,
+          20.64072677507842
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "8OdiNcpk0iswTBtSeymasL74CtFi855z",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 45",
+        "giro": "Elotes",
+        "organizacion": "28 de Octubre",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48699882641597,
+          20.643700428773215
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "tb7QQHQ1GhzwSWzHOaAft0I62DwsviZE",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 46",
+        "giro": "Comida",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47816347316764,
+          20.641411559859947
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "xFghb0IZQQmGAhtasVBEKsdHMVhwrEgY",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 47",
+        "giro": "Aguas y fruta",
+        "organizacion": "Ignacio Zaragoza",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48450013988544,
+          20.64533826427477
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "EYOW6FUFA3ksulu72qOfOtipF9jrwugF",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 48",
+        "giro": "Carnitas",
+        "organizacion": "Desconocido",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.4833529278722,
+          20.645224181788947
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "jN3jnftUni7vhUujPnsfRZVxfFm0steK",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 49",
+        "giro": "Pollos de penca",
+        "organizacion": "Desconocido",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48312812739869,
+          20.645328735231644
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "jVMXvqAcLLPkxTvDYiEW72NLnG0khYmb",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 50",
+        "giro": "Menudo",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Domingo",
+        "denuncia": "Excedido de metraje"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48282771548737,
+          20.645159294617756
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "8llVmwp3daytzO1FOaROW3XIZLK8XgXN",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 51",
+        "giro": "Papas fritas",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48265154569401,
+          20.64521719734563
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "eCLYYQX4Fntt8aZUODGRRh2qjQsk8gih",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 52",
+        "giro": "Tacos de cecina",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48271109484838,
+          20.645554634321513
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "TkuYv3RBxZ6sljumrtXBCcfiOLvmtm8W",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 53",
+        "giro": "Flores",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 23:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47929410396324,
+          20.64676695097866
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "XVzENSc75Z8MHrYChDJPfa5G8z9EmnGc",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 54",
+        "giro": "Tacos de canasta",
+        "organizacion": "FETAQ",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47901704170734,
+          20.64729240847062
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "UQvFECRyp03BGh4ag9QcxzTaXxMFBaIs",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 55",
+        "giro": "Hamburguesas",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48306828667987,
+          20.64065409066818
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "WrzC4jml3FHEZh2Y3fcGJAhWMG3qCVTT",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 56",
+        "giro": "Elotes cocidos",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Fines de semana",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48305046236302,
+          20.640623246789588
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "NAEHjflG0AmKghwzSHo0Y7Sm61Rga2B6",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 57",
+        "giro": "Elotes",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Domingo",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48774145734653,
+          20.63919145930349
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "mNl6YHbdPlnXOOLjFvqZYSlJtGY6SqoU",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 58",
+        "giro": "Carnitas",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48381849466404,
+          20.648130899514328
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "NXvAiSQyNHIxmTx6wIByPosoiZR7mT6a",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 59",
+        "giro": "Tacos de bisteck",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48376997018524,
+          20.648181121134073
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "IimOCSe5JxPmET2WvCFHli2LyiVXjeC4",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 60",
+        "giro": "Tacos de chorizo",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48373647106779,
+          20.6482420396828
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "q98HbADguXEwldLYBMyFR6odhSWjndxN",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 61",
+        "giro": "Gordias estilo Colon",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48407581010349,
+          20.648031983575436
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "XiyOPn9GM1dSsR8rhGjs24IDVgMC5fkf",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 62",
+        "giro": "Chilaquiles",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48412478681352,
+          20.64803268556446
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "g2dTQMAHRx6LIPCx5tSLoFyDPI1zudNO",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 63",
+        "giro": "Aguas y fruta",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48379335134392,
+          20.648157702670716
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "BW4QVe3yrtYuwJtHw65v9mFZ8OFb4xnX",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 64",
+        "giro": "Postres",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48375459666973,
+          20.648211094163372
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "PHOeJFZi2MZaj9qalMHuQUsi7DHu78pS",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 65",
+        "giro": "Tacos de barbacoa",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.4842280680608,
+          20.648072629802797
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "Bg5FXmleK2DhWhBd3kBOACME3Rbn1He5",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 66",
+        "giro": "Hamburguesas",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.4842609572144,
+          20.648100496896546
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "8xofmQpDxTUSa3ZOz0L0aY7U3WpTpVxS",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 67",
+        "giro": "Desayunos",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48418180730197,
+          20.64805483127445
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "cO1tdAANhhEv5NtYwjGn8USkqzDgyTZN",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 68",
+        "giro": "Tamales",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Sábados",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.48430235557123,
+          20.648122608783694
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "RryuBC4gIW10faFW59htQwH2EUIkn6As",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 69",
+        "giro": "Barbacoa",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Domingo",
+        "denuncia": "Excedido de metraje"
+      },
+      "geometry": {
+        "coordinates": [
+          -100.47852495225774,
+          20.647468323536728
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "b6IjT7TPlzPKVKiyEhB8vA5XrrcAGloH",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 70",
+        "giro": "Gorditas y tacos de guisado",
+        "organizacion": "Francisco Villa",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Sábado",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49960804718492,
+          20.637536478177935
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "NJqmZ3iE27aEiRDqgnaIbNhZJeIHVtBz",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 71",
+        "giro": "Chilaquiles",
+        "organizacion": "Francisco Villa",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Sábado",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49971295171672,
+          20.637534133908048
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "un15WwBOiqIEmpeVAQbsxnkpn967Txa5",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 72",
+        "giro": "Tacos de bisteck y chorizo",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Sábado",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49977365622901,
+          20.637526387221854
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "svTMNo4X4pD2xKmhbea3NYcchZMiKGrl",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 73",
+        "giro": "DEsayunos",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Sábado",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49984401827717,
+          20.63753671613729
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "wHRqQaT6Jzu6Hm9VPtExpEkjxLXMhMTc",
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puesto 74",
+        "giro": "Tacos de de guiso",
+        "organizacion": "FECOPSE",
+        "tipo": "puesto",
+        "horario": "De 7:00 a 15:00 hrs",
+        "dias": "Lunes a Sábado",
+        "denuncia": ""
+      },
+      "geometry": {
+        "coordinates": [
+          -100.49985367581303,
+          20.637580614019342
+        ],
+        "type": "Point"
+      }
+    }
+  ]
+}
