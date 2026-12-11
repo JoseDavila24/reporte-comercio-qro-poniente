@@ -1,16 +1,42 @@
-# React + Vite
+# Comercio en vía pública — Zona 3 · Valle de Santiago – Ciudad del Sol
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Diagnóstico territorial interactivo sobre el comercio en vía pública en la zona
+poniente de Querétaro: predio municipal ocupado por el Corredor Peñaflor,
+corredores y tianguis cercanos, puestos en vía pública por organización y
+predios propuestos para reubicación.
 
-Currently, two official plugins are available:
+## Contenido del reporte
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Resumen**: indicadores clave, zonas de atención, puestos por organización,
+  incidencias y comparación de los predios propuestos contra la superficie
+  ocupada hoy.
+- **Ficha**: datos de cada polígono (operación, problemáticas, quejas con folio,
+  acciones, evidencia fotográfica).
+- **Capas**: mostrar u ocultar polígonos y filtrar puestos por organización o
+  por incidencia.
+- **Imprimir / PDF**: versión imprimible del resumen y el mapa.
 
-## React Compiler
+Todos los indicadores se calculan a partir de los archivos GeoJSON
+(`src/utils/indicadores.js`); al actualizar los datos, el resumen se actualiza solo.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Datos
 
-## Expanding the ESLint configuration
+| Archivo | Contenido |
+|---|---|
+| `src/data/corredor-penaflor.geojson` | Predio municipal ocupado |
+| `src/data/corredores-cercanos.geojson` | Corredores gastronómicos cercanos |
+| `src/data/tianguis-cercanos.geojson` | Tianguis cercanos |
+| `src/data/propuesta-reubicacion.geojson` | Predios propuestos para reubicación |
+| `src/data/puestos-via-publica.geojson` | Puestos (giro, organización, horario, incidencia) |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Organizaciones y colores: `src/utils/coloresOrganizaciones.js`
+- Fecha de corte, área responsable y fuente: `src/config/reporte.js`
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev      # servidor local
+npm run build    # versión de producción en dist/
+npm run lint
+```
