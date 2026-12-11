@@ -11,7 +11,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -31,7 +33,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -51,7 +55,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -71,7 +77,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -91,7 +99,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -111,7 +121,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -131,7 +143,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -151,7 +165,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -171,7 +187,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -191,7 +209,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -211,7 +231,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -231,7 +253,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -251,7 +275,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura"
+        "denuncia": "Dejan basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -271,7 +297,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura"
+        "denuncia": "Deja basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -291,7 +319,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Lunes a Viernes",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -311,7 +341,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -331,7 +363,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -351,7 +385,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -371,7 +407,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -391,7 +429,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -411,7 +451,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -431,7 +473,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -451,7 +495,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -471,7 +517,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura"
+        "denuncia": "Deja basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -491,7 +539,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -511,7 +561,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Obstruye cajon de estacionamiento"
+        "denuncia": "Obstruye cajon de estacionamiento",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -531,7 +583,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Obstruye cajon de estacionamiento"
+        "denuncia": "Obstruye cajon de estacionamiento",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -551,7 +605,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -571,7 +627,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -591,7 +649,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -611,7 +671,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Lunes, miercoles, jueves, viernes y domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -631,7 +693,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura"
+        "denuncia": "Deja basura",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -651,7 +715,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -671,7 +737,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -691,7 +759,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -711,7 +781,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": "Excedido de metraje"
+        "denuncia": "Excedido de metraje",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -731,7 +803,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -751,7 +825,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -771,7 +847,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -791,7 +869,9 @@
         "tipo": "puesto",
         "horario": "De 15:00 a 23:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -811,7 +891,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -831,7 +913,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -851,7 +935,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -871,7 +957,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -891,7 +979,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -911,7 +1001,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -931,7 +1023,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -951,7 +1045,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -971,7 +1067,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -991,7 +1089,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Domingo",
-        "denuncia": "Excedido de metraje"
+        "denuncia": "Excedido de metraje",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1011,7 +1111,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1031,7 +1133,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1051,7 +1155,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 23:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1071,7 +1177,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1091,7 +1199,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1111,7 +1221,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Fines de semana",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1131,7 +1243,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Domingo",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1151,7 +1265,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1171,7 +1287,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1191,7 +1309,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1211,7 +1331,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1231,7 +1353,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1251,7 +1375,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1271,7 +1397,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1291,7 +1419,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1311,7 +1441,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1331,7 +1463,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1351,7 +1485,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Sábados",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1371,7 +1507,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Domingo",
-        "denuncia": "Excedido de metraje"
+        "denuncia": "Excedido de metraje",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1391,7 +1529,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Sábado",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1411,7 +1551,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Sábado",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1431,7 +1573,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Sábado",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1451,7 +1595,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Sábado",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [
@@ -1471,7 +1617,9 @@
         "tipo": "puesto",
         "horario": "De 7:00 a 15:00 hrs",
         "dias": "Lunes a Sábado",
-        "denuncia": ""
+        "denuncia": "",
+        "estatus": "habilitado",
+        "notas": ""
       },
       "geometry": {
         "coordinates": [

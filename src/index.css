@@ -1,35 +1,81 @@
 @import "tailwindcss";
 
-/* Etiquetas permanentes sobre polígonos */
-.etiqueta-poligono {
-  background: rgba(255, 255, 255, 0.85);
-  border: none;
-  box-shadow: none;
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #1f2937;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.etiqueta-poligono::before {
-  display: none;
-}
-
-/* Ensure the map fills its container */
-.leaflet-container {
-  height: 100%;
-  width: 100%;
-}
-
-/* Remove default body margin/padding for full-screen layout */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
 html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
 }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Etiquetas permanentes sobre polígonos */
+.etiqueta-poligono {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  box-shadow: none;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.etiqueta-poligono::before { display: none; }
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper { border-radius: 6px; }
+.leaflet-popup-content { margin: 10px 12px; }
+
+@media print {
+  @page { size: letter; margin: 12mm; }
+  .leaflet-control-zoom,
+  .leaflet-control-layers { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.sin-etiquetas .etiqueta-poligono { display: none; }
+
+/* Ícono de local para puestos */
+.marcador-puesto { background: none; border: none; }
+.icono-puesto {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.45);
+  box-sizing: border-box;
+}
+.icono-puesto--deshabilitado {
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.85;
+}
+.icono-puesto--seleccionado {
+  border-width: 3px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(15, 23, 42, 0.5);
+}
+.icono-puesto__alerta {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 1.5px solid #fff;
+}
+
+/* En la vista general los íconos se reducen para no tapar los polígonos */
+.sin-etiquetas .icono-puesto { transform: scale(0.72); }

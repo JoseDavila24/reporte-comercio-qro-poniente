@@ -1,191 +1,177 @@
-import { useRef } from 'react'
-import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup } from 'react-leaflet'
-import { getColorOrganizacion } from '../../utils/coloresOrganizaciones'
+import { useEffect, useMemo, useRef } from 'react'
+import L from 'leaflet'
+import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap } from 'react-leaflet'
+import { infoOrganizacion, infoTipo, CAPAS_POLIGONO } from '../../utils/coloresOrganizaciones'
+import { DATOS, tieneIncidencia, estaHabilitado } from '../../utils/indicadores'
+import { htmlIconoPuesto } from '../../utils/iconoPuesto'
 
-import corredorPenaflor      from '../../data/corredor-penaflor.geojson'
-import corredoresCercanos    from '../../data/corredores-cercanos.geojson'
-import tianguisCercanos      from '../../data/tianguis-cercanos.geojson'
-import puestosViaPublica     from '../../data/puestos-via-publica.geojson'
-import propuestaReubicacion  from '../../data/propuesta-reubicacion.geojson'
-
-// ─────────────────────────────────────────────────────────────
-// VISTA DEL MAPA
-// true  → satélite (Esri World Imagery)
-// false → calles   (OpenStreetMap)
-const VISTA_SATELITE = false
-// ─────────────────────────────────────────────────────────────
-
-const CAPAS_MAPA = {
-  satelite: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
-  },
-  calles: {
+const MAPAS_BASE = [
+  {
+    nombre: 'Calles',
     url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   },
-}
+  {
+    nombre: 'Satélite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics',
+  },
+]
 
-// Colores base por tipo de polígono
-const COLORES_TIPO = {
-  'corredor-principal':    { stroke: '#ef4444', fill: '#ef4444' },
-  'corredor':              { stroke: '#f97316', fill: '#f97316' },
-  'tianguis':              { stroke: '#22c55e', fill: '#22c55e' },
-  'propuesta-reubicacion': { stroke: '#0891b2', fill: '#0891b2' },
-}
-
-function colorPorTipo(tipo) {
-  return COLORES_TIPO[tipo] ?? { stroke: '#6b7280', fill: '#6b7280' }
-}
-
-function estiloNormal(feature) {
-  const { stroke, fill } = colorPorTipo(feature.properties.tipo)
+function estilo(feature, estado) {
+  const p = feature.properties
+  const t = infoTipo(p.tipo)
+  const inactivo = p.estatus === 'cerrado'
   return {
-    color:       stroke,
-    fillColor:   fill,
-    fillOpacity: 0.25,
-    weight:      2,
-    opacity:     0.85,
+    color:       t.color,
+    fillColor:   t.color,
+    weight:      estado === 'seleccion' ? 4 : estado === 'hover' ? 3 : 2,
+    opacity:     inactivo && !estado ? 0.6 : 1,
+    fillOpacity: estado === 'seleccion' ? 0.4 : estado === 'hover' ? 0.3 : inactivo ? 0.08 : 0.18,
+    dashArray:   t.punteado ? '6 5' : inactivo ? '2 5' : null,
   }
 }
 
-function estiloHover(feature) {
-  const { stroke, fill } = colorPorTipo(feature.properties.tipo)
-  return {
-    color:       stroke,
-    fillColor:   fill,
-    fillOpacity: 0.5,
-    weight:      3,
-    opacity:     1,
-  }
-}
+function CapaPoligonos({ data, seleccion, onSeleccionar }) {
+  const capaRef = useRef(null)
+  const seleccionRef = useRef(seleccion)
+  const onSeleccionarRef = useRef(onSeleccionar)
 
-// Capa GeoJSON reutilizable para polígonos
-function CapaPoligonos({ data, onSelect }) {
-  // Guardamos la referencia de la capa actualmente resaltada para restaurar su estilo
-  const layerActivo = useRef(null)
+  // Reaplica estilos cuando cambia la selección (incluida la de otras capas)
+  useEffect(() => {
+    seleccionRef.current = seleccion
+    onSeleccionarRef.current = onSeleccionar
+    capaRef.current?.eachLayer(l => {
+      const sel = l.feature === seleccion
+      l.setStyle(estilo(l.feature, sel ? 'seleccion' : null))
+      if (sel) l.bringToFront()
+    })
+  }, [seleccion, onSeleccionar])
 
   function onEachFeature(feature, layer) {
     if (feature.properties?.nombre) {
-      layer.bindTooltip(feature.properties.nombre, {
-        permanent: true,
-        direction: 'center',
-        className: 'etiqueta-poligono',
-      })
+      layer.bindTooltip(feature.properties.nombre, { permanent: true, direction: 'center', className: 'etiqueta-poligono' })
     }
-
     layer.on({
-      mouseover(e) {
-        e.target.setStyle(estiloHover(feature))
-        e.target.bringToFront()
-      },
-      mouseout(e) {
-        // Solo restaurar si no es el polígono seleccionado actualmente
-        if (layerActivo.current !== e.target) {
-          e.target.setStyle(estiloNormal(feature))
-        }
-      },
-      click() {
-        // Restaurar estilo del anterior seleccionado
-        if (layerActivo.current) {
-          layerActivo.current.setStyle(estiloNormal(
-            layerActivo.current.feature
-          ))
-        }
-        layerActivo.current = layer
-        onSelect(feature)
-      },
+      mouseover: e => { if (seleccionRef.current !== feature) e.target.setStyle(estilo(feature, 'hover')) },
+      mouseout:  e => { if (seleccionRef.current !== feature) e.target.setStyle(estilo(feature, null)) },
+      click:     () => onSeleccionarRef.current(feature),
     })
   }
 
+  return <GeoJSON ref={capaRef} data={data} style={f => estilo(f, f === seleccion ? 'seleccion' : null)} onEachFeature={onEachFeature} />
+}
+
+// Por debajo de este zoom las etiquetas de los polígonos se enciman
+const ZOOM_ETIQUETAS = 17
+
+function ControlVista({ limites, seleccion, vistaGeneral }) {
+  const map = useMap()
+
+  useEffect(() => {
+    const actualizar = () => map.getContainer().classList.toggle('sin-etiquetas', map.getZoom() < ZOOM_ETIQUETAS)
+    actualizar()
+    map.on('zoomend', actualizar)
+    return () => map.off('zoomend', actualizar)
+  }, [map])
+
+  useEffect(() => {
+    map.fitBounds(limites, { padding: [24, 24] })
+  }, [map, limites, vistaGeneral])
+
+  useEffect(() => {
+    if (!seleccion) return
+    const movil = window.innerWidth < 768
+    if (seleccion.geometry?.type === 'Point') {
+      const [lng, lat] = seleccion.geometry.coordinates
+      const zoom = Math.max(map.getZoom(), 18)
+      // En móvil el panel tapa la parte baja: se desplaza el centro hacia abajo
+      const centro = movil
+        ? map.unproject(map.project([lat, lng], zoom).add([0, window.innerHeight * 0.3]), zoom)
+        : [lat, lng]
+      map.flyTo(centro, zoom, { duration: 0.6 })
+      return
+    }
+    map.flyToBounds(L.geoJSON(seleccion).getBounds(), {
+      paddingTopLeft: [40, 40],
+      paddingBottomRight: [40, movil ? window.innerHeight * 0.72 : 40],
+      maxZoom: 18,
+      duration: 0.6,
+    })
+  }, [map, seleccion])
+
+  return null
+}
+
+// Se cachean los íconos para no recrearlos en cada render
+const cacheIconos = new Map()
+function iconoPuesto(opciones) {
+  const clave = JSON.stringify(opciones)
+  if (!cacheIconos.has(clave)) {
+    const tam = opciones.seleccionado ? 34 : 26
+    cacheIconos.set(clave, L.divIcon({
+      html: htmlIconoPuesto({ ...opciones, tam }),
+      className: 'marcador-puesto',
+      iconSize: [tam, tam],
+      iconAnchor: [tam / 2, tam / 2],
+    }))
+  }
+  return cacheIconos.get(clave)
+}
+
+function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
+  const [lng, lat] = feature.geometry.coordinates
+  const p = feature.properties
+  const habilitado = estaHabilitado(feature)
+  const org = infoOrganizacion(p.organizacion)
   return (
-    <GeoJSON
-      data={data}
-      style={estiloNormal}
-      onEachFeature={onEachFeature}
-    />
+    <Marker
+      position={[lat, lng]}
+      icon={iconoPuesto({ color: org.color, habilitado, incidencia: tieneIncidencia(feature), seleccionado })}
+      zIndexOffset={seleccionado ? 1000 : habilitado ? 0 : -500}
+      eventHandlers={{ click: () => onSeleccionar(feature) }}
+      keyboard
+      title={p.giro}
+    >
+      <Tooltip direction="top" offset={[0, -14]}>
+        <span className="font-medium">{p.giro || p.nombre}</span>
+        {!habilitado && <span className="text-slate-500"> · deshabilitado</span>}
+      </Tooltip>
+    </Marker>
   )
 }
 
-export default function MapaReporte({ onFeatureSelect }) {
-  // Centro del Corredor Peñaflor
-  const center = [20.641465, -100.491402]
+export default function MapaReporte({ seleccion, onSeleccionar, filtros, vistaGeneral }) {
+  const limites = useMemo(() => L.geoJSON({
+    type: 'FeatureCollection',
+    features: Object.values(DATOS).flatMap(d => d.features),
+  }).getBounds(), [])
+
+  const puestos = DATOS.puestos.features.filter(f => {
+    if (!filtros.organizaciones.has(f.properties.organizacion || 'Desconocido')) return false
+    if (!estaHabilitado(f)) return filtros.mostrarDeshabilitados
+    return !filtros.soloIncidencias || tieneIncidencia(f)
+  })
 
   return (
-    <MapContainer
-      center={center}
-      zoom={18}
-      style={{ height: '100%', width: '100%' }}
-      // Desplazar el zoom con scroll sobre el mapa sin Ctrl
-      scrollWheelZoom={true}
-    >
-      {/* Capa base: cambiar VISTA_SATELITE arriba para alternar */}
-      <TileLayer
-        url={CAPAS_MAPA[VISTA_SATELITE ? 'satelite' : 'calles'].url}
-        attribution={CAPAS_MAPA[VISTA_SATELITE ? 'satelite' : 'calles'].attribution}
-      />
+    <MapContainer center={limites.getCenter()} zoom={16} className="h-full w-full" scrollWheelZoom>
+      <LayersControl position="topright">
+        {MAPAS_BASE.map((m, i) => (
+          <LayersControl.BaseLayer key={m.nombre} name={m.nombre} checked={i === 0}>
+            <TileLayer url={m.url} attribution={m.attribution} maxZoom={20} maxNativeZoom={19} />
+          </LayersControl.BaseLayer>
+        ))}
+      </LayersControl>
+      <ScaleControl position="bottomleft" imperial={false} />
+      <ControlVista limites={limites} seleccion={seleccion} vistaGeneral={vistaGeneral} />
 
-      {/* ── Polígonos ── */}
-      <CapaPoligonos data={corredorPenaflor}     onSelect={onFeatureSelect} />
-      <CapaPoligonos data={corredoresCercanos}   onSelect={onFeatureSelect} />
-      <CapaPoligonos data={tianguisCercanos}     onSelect={onFeatureSelect} />
-      <CapaPoligonos data={propuestaReubicacion} onSelect={onFeatureSelect} />
+      {CAPAS_POLIGONO.filter(c => filtros.capas[c.id]).map(c => (
+        <CapaPoligonos key={c.id} data={DATOS[c.id]} seleccion={seleccion} onSeleccionar={onSeleccionar} />
+      ))}
 
-      {/* ── Puestos en vía pública (CircleMarkers coloreados por organización) ── */}
-      {puestosViaPublica.features.map((feature, idx) => {
-        const [lng, lat] = feature.geometry.coordinates
-        const { nombre, giro, organizacion, horario, dias, denuncia } = feature.properties
-        const color = getColorOrganizacion(organizacion)
-
-        return (
-          <CircleMarker
-            key={idx}
-            center={[lat, lng]}
-            radius={6}
-            pathOptions={{
-              color:       color,
-              fillColor:   color,
-              fillOpacity: 0.75,
-              weight:      1.5,
-            }}
-          >
-            <Popup>
-              <div className="text-xs leading-relaxed min-w-[140px]">
-                {nombre && <p className="font-semibold text-sm mb-1">{nombre}</p>}
-                <p>
-                  <span className="font-medium text-gray-600">Giro: </span>
-                  {giro}
-                </p>
-                <p className="mt-0.5 flex items-center gap-1">
-                  <span className="font-medium text-gray-600">Organización: </span>
-                  <span
-                    className="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: color }}
-                  />
-                  <span>{organizacion}</span>
-                </p>
-                {horario && (
-                  <p className="mt-0.5">
-                    <span className="font-medium text-gray-600">Horario: </span>
-                    {horario}
-                  </p>
-                )}
-                {dias && (
-                  <p className="mt-0.5">
-                    <span className="font-medium text-gray-600">Días: </span>
-                    {dias}
-                  </p>
-                )}
-                {denuncia && (
-                  <p className="mt-0.5 text-red-600 font-medium">
-                    ⚠ {denuncia}
-                  </p>
-                )}
-              </div>
-            </Popup>
-          </CircleMarker>
-        )
-      })}
+      {filtros.capas.puestos && puestos.map(f => (
+        <MarcadorPuesto key={f.id ?? f.geometry.coordinates.join(',')} feature={f} seleccionado={f === seleccion} onSeleccionar={onSeleccionar} />
+      ))}
     </MapContainer>
   )
 }
