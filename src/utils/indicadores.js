@@ -37,6 +37,11 @@ export function tieneIncidencia(feature) {
   return Boolean(feature.properties.denuncia?.trim())
 }
 
+/** Un puesto sin "estatus" se considera habilitado (p. ej. uno recién agregado). */
+export function estaHabilitado(feature) {
+  return feature.properties.estatus?.trim().toLowerCase() !== 'deshabilitado'
+}
+
 function contar(items, clave) {
   const m = new Map()
   for (const it of items) {
@@ -47,10 +52,13 @@ function contar(items, clave) {
 }
 
 // ── Puestos ──
-const totalPuestos       = puestos.length
-const puestosIncidencia  = puestos.filter(tieneIncidencia)
+// Los indicadores se calculan sobre los puestos habilitados; los deshabilitados
+// se conservan en el mapa como registro histórico.
+const habilitados        = puestos.filter(estaHabilitado)
+const totalPuestos       = habilitados.length
+const puestosIncidencia  = habilitados.filter(tieneIncidencia)
 
-const porOrganizacion = contar(puestos, f => f.properties.organizacion || 'Desconocido')
+const porOrganizacion = contar(habilitados, f => f.properties.organizacion || 'Desconocido')
   .map(([clave, valor]) => ({ ...infoOrganizacion(clave), valor }))
   // "Sin identificar" siempre al final
   .sort((a, b) => (a.color === ORGANIZACION_DESCONOCIDA.color) - (b.color === ORGANIZACION_DESCONOCIDA.color) || b.valor - a.valor)
@@ -59,7 +67,7 @@ const incidenciasPorTipo = contar(puestosIncidencia, f => normalizarIncidencia(f
   .map(([etiqueta, valor]) => ({ etiqueta, valor }))
 
 const organizacionesIdentificadas = new Set(
-  puestos.map(f => f.properties.organizacion).filter(o => ORGANIZACIONES.some(x => x.clave === o)),
+  habilitados.map(f => f.properties.organizacion).filter(o => ORGANIZACIONES.some(x => x.clave === o)),
 ).size
 
 // ── Predio ocupado y propuestas ──
@@ -93,6 +101,11 @@ const denunciasConFolio = zonas.reduce((s, f) => s + (f.properties.denuncias?.le
 
 export const INDICADORES = {
   totalPuestos,
+  puestosRegistrados: puestos.length,
+  puestosDeshabilitados: puestos.length - habilitados.length,
+  deshabilitadosPorOrganizacion: Object.fromEntries(
+    contar(puestos.filter(f => !estaHabilitado(f)), f => f.properties.organizacion || 'Desconocido'),
+  ),
   puestosConIncidencia: puestosIncidencia.length,
   pctIncidencia: totalPuestos ? puestosIncidencia.length / totalPuestos : 0,
   organizacionesIdentificadas,

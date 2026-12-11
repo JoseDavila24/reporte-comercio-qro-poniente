@@ -1,6 +1,7 @@
 import { ORGANIZACIONES, ORGANIZACION_DESCONOCIDA, TIPOS_POLIGONO, CAPAS_POLIGONO } from '../../utils/coloresOrganizaciones'
 import { INDICADORES as I } from '../../utils/indicadores'
 import { Seccion } from './Seccion'
+import IconoPuesto from './IconoPuesto'
 
 function Casilla({ checked, onChange, children }) {
   return (
@@ -41,12 +42,21 @@ export default function PanelCapas({ filtros, setFiltros }) {
 
       <Seccion titulo="Puestos en vía pública">
         <Casilla checked={filtros.capas.puestos} onChange={v => set('capas', { ...filtros.capas, puestos: v })}>
-          Mostrar puestos
+          <IconoPuesto color="#475569" />
+          Puestos habilitados ({I.totalPuestos})
+        </Casilla>
+        <Casilla checked={filtros.mostrarDeshabilitados} onChange={v => set('mostrarDeshabilitados', v)}>
+          <IconoPuesto color="#475569" habilitado={false} />
+          Puestos deshabilitados ({I.puestosDeshabilitados})
         </Casilla>
         <Casilla checked={filtros.soloIncidencias} onChange={v => set('soloIncidencias', v)}>
-          <span className="inline-block w-3.5 h-3.5 rounded-full flex-shrink-0 bg-slate-300 border-[2.5px] border-slate-900" />
-          Sólo puestos con incidencia ({I.puestosConIncidencia})
+          <IconoPuesto color="#475569" incidencia />
+          Sólo habilitados con incidencia ({I.puestosConIncidencia})
         </Casilla>
+        <p className="mt-1 text-[11px] text-slate-500 leading-snug">
+          El color del ícono indica la organización. Un puesto deshabilitado se queda en el mapa
+          como registro de que ahí hubo un puesto.
+        </p>
 
         <div className="mt-3 flex items-center justify-between">
           <p className="text-xs font-medium text-slate-600">Organización</p>
@@ -60,7 +70,10 @@ export default function PanelCapas({ filtros, setFiltros }) {
             <Casilla key={o.clave} checked={filtros.organizaciones.has(o.clave)} onChange={v => toggleOrg(o.clave, v)}>
               <span className="inline-block w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: o.color }} />
               <span className="flex-1">{o.nombre}</span>
-              <span className="tabular-nums text-xs text-slate-500">{conteo[o.clave] ?? 0}</span>
+              <span className="tabular-nums text-xs text-slate-500">
+                {conteo[o.clave] ?? 0}
+                {I.deshabilitadosPorOrganizacion[o.clave] > 0 && <span className="text-slate-400"> +{I.deshabilitadosPorOrganizacion[o.clave]} desh.</span>}
+              </span>
             </Casilla>
           ))}
         </div>

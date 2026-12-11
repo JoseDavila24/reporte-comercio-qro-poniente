@@ -29,6 +29,23 @@ Todos los indicadores se calculan a partir de los archivos GeoJSON
 | `src/data/propuesta-reubicacion.geojson` | Predios propuestos para reubicación |
 | `src/data/puestos-via-publica.geojson` | Puestos (giro, organización, horario, incidencia) |
 
+### Actualización mensual de puestos
+
+Cada puesto en `puestos-via-publica.geojson` lleva estos campos:
+
+```json
+"estatus": "habilitado",
+"notas": ""
+```
+
+- **Puesto que ya no se instala:** cambia `estatus` a `"deshabilitado"` y escribe
+  en `notas` el motivo, en una o dos líneas (p. ej. `"Retirado en operativo de
+  noviembre 2026"`). No lo borres: se queda en el mapa con el ícono tachado como
+  registro de que ahí hubo un puesto, y deja de contarse en los indicadores.
+- **Puesto nuevo:** agrégalo con los mismos campos que los demás. Si le falta
+  `estatus`, se considera habilitado.
+- Actualiza la **fecha de corte** en `src/config/reporte.js`.
+
 - Organizaciones y colores: `src/utils/coloresOrganizaciones.js`
 - Fecha de corte, área responsable y fuente: `src/config/reporte.js`
 

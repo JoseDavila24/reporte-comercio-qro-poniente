@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react'
 import L from 'leaflet'
-import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, LayersControl, ScaleControl, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap } from 'react-leaflet'
 import { infoOrganizacion, infoTipo, CAPAS_POLIGONO } from '../../utils/coloresOrganizaciones'
-import { DATOS, tieneIncidencia, normalizarIncidencia } from '../../utils/indicadores'
+import { DATOS, tieneIncidencia, estaHabilitado } from '../../utils/indicadores'
+import { htmlIconoPuesto } from '../../utils/iconoPuesto'
 
 const MAPAS_BASE = [
   {
@@ -79,8 +80,18 @@ function ControlVista({ limites, seleccion, vistaGeneral }) {
   }, [map, limites, vistaGeneral])
 
   useEffect(() => {
-    if (!seleccion || seleccion.geometry?.type === 'Point') return
+    if (!seleccion) return
     const movil = window.innerWidth < 768
+    if (seleccion.geometry?.type === 'Point') {
+      const [lng, lat] = seleccion.geometry.coordinates
+      const zoom = Math.max(map.getZoom(), 18)
+      // En móvil el panel tapa la parte baja: se desplaza el centro hacia abajo
+      const centro = movil
+        ? map.unproject(map.project([lat, lng], zoom).add([0, window.innerHeight * 0.3]), zoom)
+        : [lat, lng]
+      map.flyTo(centro, zoom, { duration: 0.6 })
+      return
+    }
     map.flyToBounds(L.geoJSON(seleccion).getBounds(), {
       paddingTopLeft: [40, 40],
       paddingBottomRight: [40, movil ? window.innerHeight * 0.72 : 40],
@@ -92,25 +103,41 @@ function ControlVista({ limites, seleccion, vistaGeneral }) {
   return null
 }
 
-function PopupPuesto({ p, color, org }) {
+// Se cachean los íconos para no recrearlos en cada render
+const cacheIconos = new Map()
+function iconoPuesto(opciones) {
+  const clave = JSON.stringify(opciones)
+  if (!cacheIconos.has(clave)) {
+    const tam = opciones.seleccionado ? 34 : 26
+    cacheIconos.set(clave, L.divIcon({
+      html: htmlIconoPuesto({ ...opciones, tam }),
+      className: 'marcador-puesto',
+      iconSize: [tam, tam],
+      iconAnchor: [tam / 2, tam / 2],
+    }))
+  }
+  return cacheIconos.get(clave)
+}
+
+function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
+  const [lng, lat] = feature.geometry.coordinates
+  const p = feature.properties
+  const habilitado = estaHabilitado(feature)
+  const org = infoOrganizacion(p.organizacion)
   return (
-    <div className="text-xs leading-relaxed min-w-[170px]">
-      <p className="font-semibold text-sm text-slate-900">{p.giro || 'Sin giro registrado'}</p>
-      <p className="text-slate-500 mb-1.5">{p.nombre}</p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
-        <dt className="text-slate-500">Organización</dt>
-        <dd className="flex items-center gap-1">
-          <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />{org}
-        </dd>
-        {p.horario && <><dt className="text-slate-500">Horario</dt><dd>{p.horario}</dd></>}
-        {p.dias && <><dt className="text-slate-500">Días</dt><dd>{p.dias}</dd></>}
-      </dl>
-      {tieneIncidencia({ properties: p }) && (
-        <p className="mt-1.5 rounded bg-red-50 px-1.5 py-1 font-medium text-red-800">
-          Incidencia: {normalizarIncidencia(p.denuncia)}
-        </p>
-      )}
-    </div>
+    <Marker
+      position={[lat, lng]}
+      icon={iconoPuesto({ color: org.color, habilitado, incidencia: tieneIncidencia(feature), seleccionado })}
+      zIndexOffset={seleccionado ? 1000 : habilitado ? 0 : -500}
+      eventHandlers={{ click: () => onSeleccionar(feature) }}
+      keyboard
+      title={p.giro}
+    >
+      <Tooltip direction="top" offset={[0, -14]}>
+        <span className="font-medium">{p.giro || p.nombre}</span>
+        {!habilitado && <span className="text-slate-500"> · deshabilitado</span>}
+      </Tooltip>
+    </Marker>
   )
 }
 
@@ -120,10 +147,11 @@ export default function MapaReporte({ seleccion, onSeleccionar, filtros, vistaGe
     features: Object.values(DATOS).flatMap(d => d.features),
   }).getBounds(), [])
 
-  const puestos = DATOS.puestos.features.filter(f =>
-    filtros.organizaciones.has(f.properties.organizacion || 'Desconocido')
-    && (!filtros.soloIncidencias || tieneIncidencia(f)),
-  )
+  const puestos = DATOS.puestos.features.filter(f => {
+    if (!filtros.organizaciones.has(f.properties.organizacion || 'Desconocido')) return false
+    if (!estaHabilitado(f)) return filtros.mostrarDeshabilitados
+    return !filtros.soloIncidencias || tieneIncidencia(f)
+  })
 
   return (
     <MapContainer center={limites.getCenter()} zoom={16} className="h-full w-full" scrollWheelZoom>
@@ -141,26 +169,9 @@ export default function MapaReporte({ seleccion, onSeleccionar, filtros, vistaGe
         <CapaPoligonos key={c.id} data={DATOS[c.id]} seleccion={seleccion} onSeleccionar={onSeleccionar} />
       ))}
 
-      {filtros.capas.puestos && puestos.map(f => {
-        const [lng, lat] = f.geometry.coordinates
-        const org = infoOrganizacion(f.properties.organizacion)
-        const incidencia = tieneIncidencia(f)
-        return (
-          <CircleMarker
-            key={f.id ?? `${lat},${lng}`}
-            center={[lat, lng]}
-            radius={incidencia ? 7 : 6}
-            pathOptions={{
-              color:       incidencia ? '#0f172a' : '#ffffff',
-              weight:      incidencia ? 2.5 : 1.5,
-              fillColor:   org.color,
-              fillOpacity: 0.9,
-            }}
-          >
-            <Popup><PopupPuesto p={f.properties} color={org.color} org={org.nombre} /></Popup>
-          </CircleMarker>
-        )
-      })}
+      {filtros.capas.puestos && puestos.map(f => (
+        <MarcadorPuesto key={f.id ?? f.geometry.coordinates.join(',')} feature={f} seleccionado={f === seleccion} onSeleccionar={onSeleccionar} />
+      ))}
     </MapContainer>
   )
 }

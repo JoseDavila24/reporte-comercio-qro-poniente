@@ -1,5 +1,6 @@
 import ResumenEjecutivo from '../reporte/ResumenEjecutivo'
 import FichaDetalle from '../reporte/FichaDetalle'
+import FichaPuesto from '../reporte/FichaPuesto'
 import PanelCapas from '../reporte/PanelCapas'
 
 const PESTANAS = [
@@ -61,7 +62,9 @@ export default function PanelLateral({
 
       <div className="flex-1 overflow-y-auto print:overflow-visible">
         {pestana === 'ficha' && seleccion
-          ? <FichaDetalle feature={seleccion} onCerrar={onCerrarFicha} />
+          ? seleccion.geometry?.type === 'Point'
+            ? <FichaPuesto feature={seleccion} onCerrar={onCerrarFicha} />
+            : <FichaDetalle feature={seleccion} onCerrar={onCerrarFicha} />
           : pestana === 'capas'
             ? <PanelCapas filtros={filtros} setFiltros={setFiltros} />
             : <ResumenEjecutivo onSeleccionar={onSeleccionar} />}

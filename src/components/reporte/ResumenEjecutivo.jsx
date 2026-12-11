@@ -11,10 +11,12 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
     <div>
       <Seccion titulo="Indicadores clave">
         <div className="grid grid-cols-2 gap-2">
-          <Indicador valor={num(I.totalPuestos)} etiqueta="Puestos en vía pública" detalle={`${I.organizacionesIdentificadas} organizaciones identificadas`} />
-          <Indicador valor={num(I.puestosConIncidencia)} etiqueta="Puestos con incidencia" detalle={`${pct(I.pctIncidencia)} del total levantado`} alerta />
+          <Indicador valor={num(I.totalPuestos)} etiqueta="Puestos habilitados" detalle={`${I.organizacionesIdentificadas} organizaciones identificadas`} />
+          <Indicador valor={num(I.puestosDeshabilitados)} etiqueta="Puestos deshabilitados" detalle={`De ${num(I.puestosRegistrados)} registrados en total`} />
+          <Indicador valor={num(I.puestosConIncidencia)} etiqueta="Puestos con incidencia" detalle={`${pct(I.pctIncidencia)} de los habilitados`} alerta />
           <Indicador valor={`${num(I.superficieOcupada)} m²`} etiqueta="Predio municipal ocupado" detalle="Destinado a área verde" alerta />
           <Indicador valor={num(I.denunciasConFolio)} etiqueta="Quejas ciudadanas con folio" detalle="Sobre los polígonos de la zona" />
+          <Indicador valor={`${num(I.superficiePropuesta)} m²`} etiqueta="Superficie propuesta para reubicación" detalle={`En ${I.predios.length} predios`} />
         </div>
       </Seccion>
 
@@ -48,14 +50,17 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
         </ul>
       </Seccion>
 
-      <Seccion titulo="Puestos por organización" nota={`Total: ${num(I.totalPuestos)} puestos.`}>
+      <Seccion
+        titulo="Puestos por organización"
+        nota={`${num(I.totalPuestos)} puestos habilitados.${I.puestosDeshabilitados ? ` No incluye ${num(I.puestosDeshabilitados)} deshabilitados.` : ''}`}
+      >
         <BarrasHorizontales
           filas={I.porOrganizacion.map(o => ({ etiqueta: o.nombre, valor: o.valor, punto: o.color }))}
           total={I.totalPuestos}
         />
       </Seccion>
 
-      <Seccion titulo="Incidencias en puestos" nota={`${num(I.puestosConIncidencia)} de ${num(I.totalPuestos)} puestos tienen al menos una incidencia registrada.`}>
+      <Seccion titulo="Incidencias en puestos" nota={`${num(I.puestosConIncidencia)} de ${num(I.totalPuestos)} puestos habilitados tienen al menos una incidencia registrada.`}>
         <BarrasHorizontales
           filas={I.incidenciasPorTipo.map(x => ({ etiqueta: x.etiqueta, valor: x.valor }))}
           total={I.puestosConIncidencia}

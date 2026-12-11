@@ -8,6 +8,7 @@ const FILTROS_INICIALES = {
   capas: { corredorPrincipal: true, tianguis: true, corredores: true, propuestas: true, puestos: true },
   organizaciones: new Set([...ORGANIZACIONES, ORGANIZACION_DESCONOCIDA].map(o => o.clave)),
   soloIncidencias: false,
+  mostrarDeshabilitados: true,
 }
 
 export default function App() {

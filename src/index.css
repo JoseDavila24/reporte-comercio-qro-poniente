@@ -44,3 +44,38 @@ body {
 }
 
 .sin-etiquetas .etiqueta-poligono { display: none; }
+
+/* Ícono de local para puestos */
+.marcador-puesto { background: none; border: none; }
+.icono-puesto {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.45);
+  box-sizing: border-box;
+}
+.icono-puesto--deshabilitado {
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.85;
+}
+.icono-puesto--seleccionado {
+  border-width: 3px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(15, 23, 42, 0.5);
+}
+.icono-puesto__alerta {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 1.5px solid #fff;
+}
+
+/* En la vista general los íconos se reducen para no tapar los polígonos */
+.sin-etiquetas .icono-puesto { transform: scale(0.72); }
