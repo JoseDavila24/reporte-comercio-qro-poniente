@@ -27,7 +27,6 @@ export function getColorOrganizacion(clave) {
 // Tipos de polígono: color, etiqueta y si el contorno va punteado
 export const TIPOS_POLIGONO = {
   'corredor-principal':    { color: '#dc2626', etiqueta: 'Predio municipal ocupado',  corta: 'Predio ocupado' },
-  'corredor':              { color: '#ea580c', etiqueta: 'Corredores cercanos',       corta: 'Corredor' },
   'tianguis':              { color: '#16a34a', etiqueta: 'Tianguis cercanos',         corta: 'Tianguis' },
   'propuesta-reubicacion': { color: '#0e7490', etiqueta: 'Predios propuestos para reubicación', corta: 'Propuesta de reubicación', punteado: true },
 }
@@ -42,6 +41,5 @@ export function infoTipo(tipo) {
 export const CAPAS_POLIGONO = [
   { id: 'corredorPrincipal', tipo: 'corredor-principal' },
   { id: 'tianguis',          tipo: 'tianguis' },
-  { id: 'corredores',        tipo: 'corredor' },
   { id: 'propuestas',        tipo: 'propuesta-reubicacion' },
 ]

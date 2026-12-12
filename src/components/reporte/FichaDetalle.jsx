@@ -27,8 +27,6 @@ export default function FichaDetalle({ feature, onCerrar }) {
     ['Ubicación', p.ubicacion],
     ['Superficie', p.metros_cuadrados != null ? `${num(p.metros_cuadrados)} m²` : null],
     ['Medidas', p.dimensiones],
-    ['Puestos', p.total_puestos != null ? num(p.total_puestos) : null],
-    ['Tipo de comercio', p.tipo_comercio === 'establecido' ? 'Establecido (predio delimitado)' : null],
     ['Contacto', p.contacto],
   ].filter(([, v]) => v)
 
@@ -47,8 +45,6 @@ export default function FichaDetalle({ feature, onCerrar }) {
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           <Etiqueta color={t.color}>{t.corta}</Etiqueta>
-          {p.estatus === 'cerrado' && <Etiqueta>Inactivo</Etiqueta>}
-          {p.estatus === 'abierto' && <Etiqueta tono="ok">Activo</Etiqueta>}
           {p.denuncias?.length > 0 && <Etiqueta tono="alerta">{p.denuncias.length} quejas con folio</Etiqueta>}
         </div>
         {p.descripcion && <p className="mt-3 text-sm text-slate-700 leading-relaxed">{p.descripcion}</p>}

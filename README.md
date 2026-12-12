@@ -2,7 +2,7 @@
 
 Diagnóstico territorial interactivo sobre el comercio en vía pública en la zona
 poniente de Querétaro: predio municipal ocupado por el Corredor Peñaflor,
-corredores y tianguis cercanos, puestos en vía pública por organización y
+tianguis cercanos, puestos en vía pública por organización y
 predios propuestos para reubicación.
 
 ## Contenido del reporte
@@ -23,7 +23,6 @@ Todos los indicadores se calculan a partir de los archivos GeoJSON
 | Archivo | Contenido |
 |---|---|
 | `src/data/corredor-penaflor.geojson` | Predio municipal ocupado |
-| `src/data/corredores-cercanos.geojson` | Corredores gastronómicos cercanos |
 | `src/data/tianguis-cercanos.geojson` | Tianguis cercanos |
 | `src/data/propuesta-reubicacion.geojson` | Predios propuestos para reubicación |
 | `src/data/puestos-via-publica.geojson` | Puestos (giro, organización, horario, incidencia) |

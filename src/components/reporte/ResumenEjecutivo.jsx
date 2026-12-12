@@ -31,8 +31,6 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
                     <span className="block text-sm font-medium text-slate-900 leading-snug">{z.nombre}</span>
                     <span className="mt-1 flex flex-wrap gap-1">
                       <Etiqueta color={t.color}>{t.corta}</Etiqueta>
-                      {z.estatus === 'cerrado' && <Etiqueta>Inactivo</Etiqueta>}
-                      {z.estatus === 'abierto' && <Etiqueta tono="ok">Activo</Etiqueta>}
                     </span>
                   </span>
                   <span className="text-right text-[11px] text-slate-500 leading-tight flex-shrink-0 tabular-nums">

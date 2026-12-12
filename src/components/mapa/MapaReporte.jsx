@@ -19,16 +19,14 @@ const MAPAS_BASE = [
 ]
 
 function estilo(feature, estado) {
-  const p = feature.properties
-  const t = infoTipo(p.tipo)
-  const inactivo = p.estatus === 'cerrado'
+  const t = infoTipo(feature.properties.tipo)
   return {
     color:       t.color,
     fillColor:   t.color,
     weight:      estado === 'seleccion' ? 4 : estado === 'hover' ? 3 : 2,
-    opacity:     inactivo && !estado ? 0.6 : 1,
-    fillOpacity: estado === 'seleccion' ? 0.4 : estado === 'hover' ? 0.3 : inactivo ? 0.08 : 0.18,
-    dashArray:   t.punteado ? '6 5' : inactivo ? '2 5' : null,
+    opacity:     1,
+    fillOpacity: estado === 'seleccion' ? 0.4 : estado === 'hover' ? 0.3 : 0.18,
+    dashArray:   t.punteado ? '6 5' : null,
   }
 }
 

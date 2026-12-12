@@ -1,7 +1,6 @@
 // Todos los indicadores del reporte se calculan aquí a partir de los GeoJSON,
 // para que el resumen se actualice solo cuando cambian los datos.
 import corredorPenaflor     from '../data/corredor-penaflor.geojson'
-import corredoresCercanos   from '../data/corredores-cercanos.geojson'
 import tianguisCercanos     from '../data/tianguis-cercanos.geojson'
 import puestosViaPublica    from '../data/puestos-via-publica.geojson'
 import propuestaReubicacion from '../data/propuesta-reubicacion.geojson'
@@ -10,14 +9,13 @@ import { ORGANIZACIONES, ORGANIZACION_DESCONOCIDA, infoOrganizacion } from './co
 
 export const DATOS = {
   corredorPrincipal: corredorPenaflor,
-  corredores:        corredoresCercanos,
   tianguis:          tianguisCercanos,
   propuestas:        propuestaReubicacion,
   puestos:           puestosViaPublica,
 }
 
 const puestos    = puestosViaPublica.features
-const zonas      = [...corredorPenaflor.features, ...tianguisCercanos.features, ...corredoresCercanos.features]
+const zonas      = [...corredorPenaflor.features, ...tianguisCercanos.features]
 const propuestas = propuestaReubicacion.features
 
 /** Las problemáticas que empiezan con "Por confirmar" son pendientes, no hallazgos. */
@@ -95,7 +93,6 @@ const zonasAtencion = zonas.map(f => {
     feature:       f,
     nombre:        p.nombre,
     tipo:          p.tipo,
-    estatus:       p.estatus,
     problematicas: (p.problematicas ?? []).filter(x => !esPendiente(x)).length,
     denuncias:     p.denuncias?.length ?? 0,
   }

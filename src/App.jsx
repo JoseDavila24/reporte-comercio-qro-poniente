@@ -5,7 +5,7 @@ import PanelLateral from './components/mapa/PanelLateral'
 import { ORGANIZACIONES, ORGANIZACION_DESCONOCIDA } from './utils/coloresOrganizaciones'
 
 const FILTROS_INICIALES = {
-  capas: { corredorPrincipal: true, tianguis: true, corredores: true, propuestas: true, puestos: true },
+  capas: { corredorPrincipal: true, tianguis: true, propuestas: true, puestos: true },
   organizaciones: new Set([...ORGANIZACIONES, ORGANIZACION_DESCONOCIDA].map(o => o.clave)),
   soloIncidencias: false,
   mostrarDeshabilitados: true,
