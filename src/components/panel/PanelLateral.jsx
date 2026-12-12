@@ -2,20 +2,23 @@ import ResumenEjecutivo from './ResumenEjecutivo'
 import FichaPoligono from './FichaPoligono'
 import FichaPuesto from './FichaPuesto'
 import PanelCapas from './PanelCapas'
+import PanelCortes from './PanelCortes'
 
 const PESTANAS = [
   { id: 'resumen', etiqueta: 'Resumen' },
   { id: 'ficha',   etiqueta: 'Ficha' },
   { id: 'capas',   etiqueta: 'Capas' },
+  { id: 'cortes',  etiqueta: 'Cortes' },
 ]
 
-function Contenido({ pestana, seleccion, onSeleccionar, onCerrarFicha, filtros, setFiltros }) {
+function Contenido({ pestana, seleccion, onSeleccionar, onCerrarFicha, filtros, setFiltros, corte, setCorte }) {
   if (pestana === 'ficha' && seleccion) {
     return seleccion.geometry.type === 'Point'
       ? <FichaPuesto feature={seleccion} onCerrar={onCerrarFicha} />
       : <FichaPoligono feature={seleccion} onCerrar={onCerrarFicha} />
   }
   if (pestana === 'capas') return <PanelCapas filtros={filtros} setFiltros={setFiltros} />
+  if (pestana === 'cortes') return <PanelCortes corte={corte} setCorte={setCorte} onSeleccionar={onSeleccionar} />
   return <ResumenEjecutivo onSeleccionar={onSeleccionar} />
 }
 

@@ -12,6 +12,8 @@ predios propuestos para reubicación.
 - **Ficha**: datos de cada polígono o puesto seleccionado.
 - **Capas**: mostrar u ocultar polígonos y filtrar puestos por organización,
   estatus o incidencia.
+- **Cortes**: guardar el estado actual del reporte y compararlo con un corte
+  anterior (ver abajo).
 - **Imprimir / PDF**: versión imprimible del resumen y el mapa.
 
 Todos los indicadores se calculan a partir de los datos
@@ -151,6 +153,49 @@ Ambos usan el mismo esquema de zona; la geometría es un `Polygon`.
 3. **Incidencia:** escríbela en `incidencia`; bórrala (`""`) cuando ya no aplique.
 4. Actualiza `fecha_corte` en `reporte.json`.
 5. Corre `npm run validar`.
+6. Abre la página y guarda un corte en la pestaña **Cortes**; compáralo con el
+   del mes anterior para revisar los cambios.
+
+## Cortes
+
+En la pestaña **Cortes**, *Guardar corte actual* descarga un archivo
+`corte-AAAA-MM-DD-HHMM.json` con todo el reporte tal como está en ese momento:
+
+```json
+{
+  "encabezado": {
+    "tipo": "corte-reporte-comercio",
+    "version": 1,
+    "generado": "2026-12-12T15:30:00-06:00",
+    "generado_texto": "12 de diciembre de 2026 a las 3:30 p.m.",
+    "reporte": { "…contenido de reporte.json…": "" }
+  },
+  "indicadores": { "puestos_habilitados": 74, "…": "" },
+  "datos": {
+    "organizaciones": [],
+    "predio_ocupado": { "type": "FeatureCollection", "features": [] },
+    "tianguis": { "…": "" },
+    "predios_reubicacion": { "…": "" },
+    "puestos": { "…": "" }
+  }
+}
+```
+
+Cada capa de `datos` es un GeoJSON completo, así que también puede abrirse en
+geojson.io.
+
+*Comparar con un corte anterior* carga uno de esos archivos y muestra qué
+cambió respecto a los datos actuales:
+
+- la diferencia en cada indicador;
+- puestos nuevos, deshabilitados, rehabilitados, con cambios (campo por campo,
+  incluido si se movieron en el mapa) y eliminados;
+- polígonos y organizaciones nuevos, modificados o eliminados.
+
+La comparación se hace por `id`, por eso cada elemento debe conservar su `id`
+entre un mes y otro.
+
+Se recomienda guardar un corte en cada actualización mensual.
 
 ## Estructura del código
 
@@ -161,11 +206,12 @@ src/
 ├── utils/
 │   ├── catalogos.js        Organizaciones y capas: colores y etiquetas
 │   ├── indicadores.js      Cálculo de los indicadores del resumen
+│   ├── cortes.js           Crear, leer y comparar cortes
 │   └── iconoPuesto.js      Ícono de local de los puestos
 └── components/
     ├── Encabezado.jsx
     ├── mapa/MapaReporte.jsx
-    └── panel/              Panel lateral: resumen, fichas, capas y piezas de interfaz
+    └── panel/              Panel lateral: resumen, fichas, capas, cortes y piezas de interfaz
 ```
 
 ## Desarrollo
