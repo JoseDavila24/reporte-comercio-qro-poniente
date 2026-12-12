@@ -5,8 +5,6 @@ import BarrasHorizontales from './BarrasHorizontales'
 import { Seccion, Indicador, Etiqueta } from './Seccion'
 
 export default function ResumenEjecutivo({ onSeleccionar }) {
-  const predioMayor = I.predios.reduce((a, b) => (b.m2 > a.m2 ? b : a), I.predios[0])
-
   return (
     <div>
       <Seccion titulo="Indicadores clave">
@@ -15,8 +13,6 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
           <Indicador valor={num(I.puestosDeshabilitados)} etiqueta="Puestos deshabilitados" detalle={`De ${num(I.puestosRegistrados)} registrados en total`} />
           <Indicador valor={num(I.puestosConIncidencia)} etiqueta="Puestos con incidencia" detalle={`${pct(I.pctIncidencia)} de los habilitados`} alerta />
           <Indicador valor={`${num(I.superficieOcupada)} m²`} etiqueta="Predio municipal ocupado" detalle="Destinado a área verde" alerta />
-          <Indicador valor={num(I.denunciasConFolio)} etiqueta="Quejas ciudadanas con folio" detalle="Sobre los polígonos de la zona" />
-          <Indicador valor={`${num(I.superficiePropuesta)} m²`} etiqueta="Superficie propuesta para reubicación" detalle={`En ${I.predios.length} predios`} />
         </div>
       </Seccion>
 
@@ -60,40 +56,57 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
         />
       </Seccion>
 
-      <Seccion titulo="Incidencias en puestos" nota={`${num(I.puestosConIncidencia)} de ${num(I.totalPuestos)} puestos habilitados tienen al menos una incidencia registrada.`}>
-        <BarrasHorizontales
-          filas={I.incidenciasPorTipo.map(x => ({ etiqueta: x.etiqueta, valor: x.valor }))}
-          total={I.puestosConIncidencia}
-          color="#b91c1c"
-        />
+      <Seccion
+        titulo="Problemáticas comunes en puestos"
+        nota={`${num(I.puestosConIncidencia)} de ${num(I.totalPuestos)} puestos habilitados tienen al menos una incidencia registrada.`}
+      >
+        <ol className="space-y-3">
+          {I.problematicasComunes.map((x, i) => (
+            <li key={x.titulo} className="flex gap-3">
+              <span className="flex-shrink-0 w-5 h-5 rounded-full bg-red-50 text-red-800 text-[11px] font-semibold flex items-center justify-center tabular-nums">
+                {i + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-sm font-medium text-slate-900 leading-snug">{x.titulo}</p>
+                  <p className="flex-shrink-0 text-xs text-slate-500 tabular-nums">
+                    {x.puestos} {x.puestos === 1 ? 'puesto' : 'puestos'}
+                  </p>
+                </div>
+                {x.nota && <p className="mt-1 text-sm text-slate-700 leading-relaxed">{x.nota}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
       </Seccion>
 
-      <Seccion
-        titulo="Alternativas de reubicación"
-        nota={`${I.predios.length} predios propuestos, ${num(I.superficiePropuesta)} m² en total. El mayor (${predioMayor.nombre}) equivale al ${pct(predioMayor.pctOcupada)} de la superficie ocupada hoy.`}
-      >
-        <BarrasHorizontales
-          filas={I.predios.map(p => ({
-            etiqueta: p.dimensiones ? `${p.nombre} · ${p.dimensiones}` : p.nombre,
-            valor: p.m2,
-            nota: `${pct(p.pctOcupada)} de lo ocupado`,
-          }))}
-          formato={v => `${num(v)} m²`}
-          referencia={{ valor: I.superficieOcupada, etiqueta: `Superficie ocupada actualmente: ${num(I.superficieOcupada)} m²` }}
-          color="#0e7490"
-        />
-        <div className="mt-3 flex flex-wrap gap-1.5 print:hidden">
+      <Seccion titulo="Alternativas de reubicación" nota="Selecciona un predio para ubicarlo en el mapa.">
+        <ul className="divide-y divide-slate-100 -mx-2">
           {I.predios.map(p => (
-            <button
-              key={p.nombre}
-              type="button"
-              onClick={() => onSeleccionar(p.feature)}
-              className="rounded border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              Ver {p.nombre.toLowerCase()}
-            </button>
+            <li key={p.nombre} className="flex items-center justify-between gap-3 px-2 py-2">
+              <button
+                type="button"
+                onClick={() => onSeleccionar(p.feature)}
+                className="text-left text-sm font-medium text-slate-900 hover:underline cursor-pointer"
+              >
+                {p.nombre}
+              </button>
+              <span className="flex items-center gap-4 flex-shrink-0">
+                {p.m2 != null && <span className="text-sm tabular-nums text-slate-900">{num(p.m2)} m²</span>}
+                {p.enlace && (
+                  <a
+                    href={p.enlace}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-slate-600 underline hover:text-slate-900 print:hidden"
+                  >
+                    Ver fotos ↗
+                  </a>
+                )}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </Seccion>
 
       {REPORTE.fuente && (

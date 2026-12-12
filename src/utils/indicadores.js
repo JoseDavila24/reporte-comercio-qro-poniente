@@ -5,6 +5,7 @@ import corredoresCercanos   from '../data/corredores-cercanos.geojson'
 import tianguisCercanos     from '../data/tianguis-cercanos.geojson'
 import puestosViaPublica    from '../data/puestos-via-publica.geojson'
 import propuestaReubicacion from '../data/propuesta-reubicacion.geojson'
+import PROBLEMATICAS_COMUNES from '../data/problematicas-comunes.json'
 import { ORGANIZACIONES, ORGANIZACION_DESCONOCIDA, infoOrganizacion } from './coloresOrganizaciones'
 
 export const DATOS = {
@@ -24,13 +25,19 @@ export function esPendiente(texto) {
   return /^por confirmar/i.test(texto.trim())
 }
 
-/** Agrupa las variantes de redacción de las incidencias levantadas en campo. */
-export function normalizarIncidencia(texto) {
+/**
+ * Busca la problemática común (src/data/problematicas-comunes.json) a la que
+ * corresponde el texto de incidencia de un puesto. Si ninguna coincide, se
+ * devuelve una entrada con el texto tal cual.
+ */
+export function problematicaDe(texto) {
   const t = texto.trim().toLowerCase()
-  if (t.includes('basura'))          return 'Deja basura'
-  if (t.includes('metraje'))         return 'Excede el metraje'
-  if (t.includes('estacionamiento')) return 'Obstruye cajón de estacionamiento'
-  return texto.trim()
+  return PROBLEMATICAS_COMUNES.find(p => p.palabras_clave.some(k => t.includes(k.toLowerCase())))
+    ?? { titulo: texto.trim(), nota: '' }
+}
+
+export function normalizarIncidencia(texto) {
+  return problematicaDe(texto).titulo
 }
 
 export function tieneIncidencia(feature) {
@@ -63,8 +70,8 @@ const porOrganizacion = contar(habilitados, f => f.properties.organizacion || 'D
   // "Sin identificar" siempre al final
   .sort((a, b) => (a.color === ORGANIZACION_DESCONOCIDA.color) - (b.color === ORGANIZACION_DESCONOCIDA.color) || b.valor - a.valor)
 
-const incidenciasPorTipo = contar(puestosIncidencia, f => normalizarIncidencia(f.properties.denuncia))
-  .map(([etiqueta, valor]) => ({ etiqueta, valor }))
+const problematicasComunes = contar(puestosIncidencia, f => normalizarIncidencia(f.properties.denuncia))
+  .map(([titulo, puestos]) => ({ ...problematicaDe(titulo), titulo, puestos }))
 
 const organizacionesIdentificadas = new Set(
   habilitados.map(f => f.properties.organizacion).filter(o => ORGANIZACIONES.some(x => x.clave === o)),
@@ -75,14 +82,11 @@ const superficieOcupada = corredorPenaflor.features
   .reduce((s, f) => s + (f.properties.metros_cuadrados ?? 0), 0)
 
 const predios = propuestas.map(f => ({
-  feature:    f,
-  nombre:     f.properties.nombre.replace(/predio propuesto de reubicaci[oó]n/i, 'Predio'),
-  m2:         f.properties.metros_cuadrados ?? 0,
-  dimensiones: f.properties.dimensiones,
-  pctOcupada: superficieOcupada ? (f.properties.metros_cuadrados ?? 0) / superficieOcupada : null,
+  feature: f,
+  nombre:  f.properties.nombre.replace(/predio propuesto de reubicaci[oó]n/i, 'Predio'),
+  m2:      f.properties.metros_cuadrados ?? null,
+  enlace:  f.properties.imagen_url ?? null,
 }))
-
-const superficiePropuesta = predios.reduce((s, p) => s + p.m2, 0)
 
 // ── Zonas de atención (polígonos con actividad) ──
 const zonasAtencion = zonas.map(f => {
@@ -97,8 +101,6 @@ const zonasAtencion = zonas.map(f => {
   }
 }).sort((a, b) => (b.denuncias - a.denuncias) || (b.problematicas - a.problematicas))
 
-const denunciasConFolio = zonas.reduce((s, f) => s + (f.properties.denuncias?.length ?? 0), 0)
-
 export const INDICADORES = {
   totalPuestos,
   puestosRegistrados: puestos.length,
@@ -110,12 +112,10 @@ export const INDICADORES = {
   pctIncidencia: totalPuestos ? puestosIncidencia.length / totalPuestos : 0,
   organizacionesIdentificadas,
   porOrganizacion,
-  incidenciasPorTipo,
+  problematicasComunes,
   superficieOcupada,
-  superficiePropuesta,
   predios,
   zonasAtencion,
-  denunciasConFolio,
 }
 
 // ── Formato ──

@@ -1,9 +1,8 @@
 // Barras horizontales en HTML: una sola serie, valor y porcentaje rotulados.
 // La identidad (organización) se marca con un punto junto a la etiqueta, no
 // pintando la barra, para no depender sólo del color.
-export default function BarrasHorizontales({ filas, total, maximo, referencia, formato = v => v, color = '#2370cd' }) {
-  // Con línea de referencia se deja un margen para que no quede pegada al borde
-  const max = (Math.max(maximo ?? 0, referencia?.valor ?? 0, ...filas.map(f => f.valor)) * (referencia ? 1.1 : 1)) || 1
+export default function BarrasHorizontales({ filas, total, maximo, formato = v => v, color = '#2370cd' }) {
+  const max = Math.max(maximo ?? 0, ...filas.map(f => f.valor)) || 1
 
   return (
     <div className="relative">
@@ -31,23 +30,11 @@ export default function BarrasHorizontales({ filas, total, maximo, referencia, f
                   className="h-2 rounded-r transition-opacity group-hover:opacity-80"
                   style={{ width: `${(f.valor / max) * 100}%`, backgroundColor: color }}
                 />
-                {referencia && (
-                  <div
-                    className="absolute -top-1 -bottom-1 w-0 border-l-2 border-dashed border-slate-700"
-                    style={{ left: `${(referencia.valor / max) * 100}%` }}
-                  />
-                )}
               </div>
             </li>
           )
         })}
       </ul>
-      {referencia && (
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-500">
-          <span className="inline-block w-3 border-t-2 border-dashed border-slate-700" />
-          {referencia.etiqueta}
-        </p>
-      )}
     </div>
   )
 }
