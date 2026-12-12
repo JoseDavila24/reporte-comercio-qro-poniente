@@ -1088,7 +1088,7 @@
       "properties": {
         "numero": 48,
         "giro": "Carnitas",
-        "organizacion": "",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
         "hora_inicio": "07:00",
         "hora_fin": "15:00",
@@ -1111,7 +1111,7 @@
       "properties": {
         "numero": 49,
         "giro": "Pollos de penca",
-        "organizacion": "",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
         "hora_inicio": "07:00",
         "hora_fin": "15:00",
@@ -1837,6 +1837,52 @@
         "coordinates": [
           -100.479908,
           20.646501
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Ro1CFvHA5OHKi4IuuVq2OVW6wKmEb9hH",
+      "properties": {
+        "numero": 81,
+        "giro": "Preparados para micheladas",
+        "organizacion": "",
+        "dias": "Jueves a domingo",
+        "hora_inicio": "16:00",
+        "hora_fin": "23:00",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Agresión a inspectores",
+        "notas": "Comerciante violento; agredió a inspectores durante un recorrido. No se ha confirmado si sigue instalándose en el punto."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.480212,
+          20.639369
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OG8a4oxICtiMociV9rbijLEe8ELy864F",
+      "properties": {
+        "numero": 82,
+        "giro": "Botanas",
+        "organizacion": "fetaq",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "16:00",
+        "hora_fin": "21:00",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
+        "notas": "Venta de botanas preparadas (papas, chicharrones y frituras); opera con mesa plegable."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.480355,
+          20.639291
         ],
         "type": "Point"
       }
