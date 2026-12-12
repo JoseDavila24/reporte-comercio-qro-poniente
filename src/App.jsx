@@ -1,14 +1,17 @@
 import { useCallback, useState } from 'react'
-import Encabezado from './components/reporte/Encabezado'
+import Encabezado from './components/Encabezado'
 import MapaReporte from './components/mapa/MapaReporte'
-import PanelLateral from './components/mapa/PanelLateral'
-import { ORGANIZACIONES, ORGANIZACION_DESCONOCIDA } from './utils/coloresOrganizaciones'
+import PanelLateral from './components/panel/PanelLateral'
+import { CAPAS_POLIGONO, OPCIONES_ORGANIZACION } from './utils/catalogos'
 
 const FILTROS_INICIALES = {
-  capas: { corredorPrincipal: true, tianguis: true, corredores: true, propuestas: true, puestos: true },
-  organizaciones: new Set([...ORGANIZACIONES, ORGANIZACION_DESCONOCIDA].map(o => o.clave)),
-  soloIncidencias: false,
-  mostrarDeshabilitados: true,
+  poligonos: Object.fromEntries(CAPAS_POLIGONO.map(c => [c.id, true])),
+  puestos: {
+    habilitados:     true,
+    deshabilitados:  true,
+    soloIncidencias: false,
+    organizaciones:  new Set(OPCIONES_ORGANIZACION.map(o => o.clave)),
+  },
 }
 
 export default function App() {
@@ -16,7 +19,6 @@ export default function App() {
   const [pestana, setPestana] = useState('resumen')
   const [expandido, setExpandido] = useState(false)
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
-  const [vistaGeneral, setVistaGeneral] = useState(0)
 
   const seleccionar = useCallback(feature => {
     setSeleccion(feature)
@@ -24,9 +26,9 @@ export default function App() {
     setExpandido(true)
   }, [])
 
-  const cerrarFicha = useCallback(() => {
+  const limpiarSeleccion = useCallback(() => {
     setSeleccion(null)
-    setPestana('resumen')
+    setPestana(actual => (actual === 'ficha' ? 'resumen' : actual))
   }, [])
 
   return (
@@ -36,23 +38,21 @@ export default function App() {
         <PanelLateral
           pestana={pestana}
           setPestana={setPestana}
-          seleccion={seleccion}
-          onSeleccionar={seleccionar}
-          onCerrarFicha={cerrarFicha}
-          filtros={filtros}
-          setFiltros={setFiltros}
           expandido={expandido}
           setExpandido={setExpandido}
+          seleccion={seleccion}
+          onSeleccionar={seleccionar}
+          onCerrarFicha={limpiarSeleccion}
+          filtros={filtros}
+          setFiltros={setFiltros}
         />
-        <main className="flex-1 relative print:h-[160mm] print:flex-none print:break-before-page">
-          <MapaReporte seleccion={seleccion} onSeleccionar={seleccionar} filtros={filtros} vistaGeneral={vistaGeneral} />
-          <button
-            type="button"
-            onClick={() => { setSeleccion(null); setVistaGeneral(n => n + 1) }}
-            className="absolute top-[10px] left-[54px] z-[1000] rounded border-2 border-black/20 bg-white bg-clip-padding px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50 cursor-pointer print:hidden"
-          >
-            Vista general
-          </button>
+        <main className="flex-1 print:h-[160mm] print:flex-none print:break-before-page">
+          <MapaReporte
+            seleccion={seleccion}
+            onSeleccionar={seleccionar}
+            onLimpiarSeleccion={limpiarSeleccion}
+            filtros={filtros}
+          />
         </main>
       </div>
     </div>

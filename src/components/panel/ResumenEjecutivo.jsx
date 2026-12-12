@@ -1,15 +1,15 @@
+import { tipoDe } from '../../utils/catalogos'
 import { INDICADORES as I, num, pct } from '../../utils/indicadores'
-import { infoTipo } from '../../utils/coloresOrganizaciones'
 import { REPORTE } from '../../config/reporte'
 import BarrasHorizontales from './BarrasHorizontales'
-import { Seccion, Indicador, Etiqueta } from './Seccion'
+import { Seccion, Indicador, Etiqueta } from './ui'
 
 export default function ResumenEjecutivo({ onSeleccionar }) {
   return (
     <div>
       <Seccion titulo="Indicadores clave">
         <div className="grid grid-cols-2 gap-2">
-          <Indicador valor={num(I.totalPuestos)} etiqueta="Puestos habilitados" detalle={`${I.organizacionesIdentificadas} organizaciones identificadas`} />
+          <Indicador valor={num(I.puestosHabilitados)} etiqueta="Puestos habilitados" detalle={`${I.organizacionesIdentificadas} organizaciones identificadas`} />
           <Indicador valor={num(I.puestosDeshabilitados)} etiqueta="Puestos deshabilitados" detalle={`De ${num(I.puestosRegistrados)} registrados en total`} />
           <Indicador valor={num(I.puestosConIncidencia)} etiqueta="Puestos con incidencia" detalle={`${pct(I.pctIncidencia)} de los habilitados`} alerta />
           <Indicador valor={`${num(I.superficieOcupada)} m²`} etiqueta="Predio municipal ocupado" detalle="Destinado a área verde" alerta />
@@ -19,7 +19,7 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
       <Seccion titulo="Zonas de atención" nota="Ordenadas por número de quejas y problemáticas documentadas. Selecciona una para ver su ficha.">
         <ul className="divide-y divide-slate-100 -mx-2">
           {I.zonasAtencion.map(z => {
-            const t = infoTipo(z.tipo)
+            const tipo = tipoDe(z.feature)
             return (
               <li key={z.nombre}>
                 <button
@@ -29,14 +29,12 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
                 >
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-slate-900 leading-snug">{z.nombre}</span>
-                    <span className="mt-1 flex flex-wrap gap-1">
-                      <Etiqueta color={t.color}>{t.corta}</Etiqueta>
-                      {z.estatus === 'cerrado' && <Etiqueta>Inactivo</Etiqueta>}
-                      {z.estatus === 'abierto' && <Etiqueta tono="ok">Activo</Etiqueta>}
+                    <span className="mt-1 inline-flex">
+                      <Etiqueta color={tipo.color}>{tipo.corta}</Etiqueta>
                     </span>
                   </span>
                   <span className="text-right text-[11px] text-slate-500 leading-tight flex-shrink-0 tabular-nums">
-                    {z.denuncias > 0 && <span className="block text-red-800 font-medium">{z.denuncias} quejas</span>}
+                    {z.quejas > 0 && <span className="block text-red-800 font-medium">{z.quejas} quejas</span>}
                     <span className="block">{z.problematicas} problemáticas</span>
                   </span>
                 </button>
@@ -48,17 +46,17 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
 
       <Seccion
         titulo="Puestos por organización"
-        nota={`${num(I.totalPuestos)} puestos habilitados.${I.puestosDeshabilitados ? ` No incluye ${num(I.puestosDeshabilitados)} deshabilitados.` : ''}`}
+        nota={`${num(I.puestosHabilitados)} puestos habilitados.${I.puestosDeshabilitados ? ` No incluye ${num(I.puestosDeshabilitados)} deshabilitados.` : ''}`}
       >
         <BarrasHorizontales
-          filas={I.porOrganizacion.map(o => ({ etiqueta: o.nombre, valor: o.valor, punto: o.color }))}
-          total={I.totalPuestos}
+          filas={I.porOrganizacion.map(o => ({ etiqueta: o.nombre, valor: o.puestos, color: o.color }))}
+          total={I.puestosHabilitados}
         />
       </Seccion>
 
       <Seccion
         titulo="Problemáticas comunes en puestos"
-        nota={`${num(I.puestosConIncidencia)} de ${num(I.totalPuestos)} puestos habilitados tienen al menos una incidencia registrada.`}
+        nota={`${num(I.puestosConIncidencia)} de ${num(I.puestosHabilitados)} puestos habilitados tienen al menos una incidencia registrada.`}
       >
         <ol className="space-y-3">
           {I.problematicasComunes.map((x, i) => (
