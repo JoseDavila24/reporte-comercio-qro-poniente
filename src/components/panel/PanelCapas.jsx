@@ -7,7 +7,7 @@ const COLOR_LEYENDA = '#475569'
 
 function Casilla({ checked, onChange, children }) {
   return (
-    <label className="flex items-center gap-2.5 py-1 text-sm text-slate-800 cursor-pointer select-none">
+    <label className="flex items-center gap-2.5 py-2 md:py-1 text-sm text-slate-800 cursor-pointer select-none">
       <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} className="w-4 h-4 accent-slate-800" />
       {children}
     </label>
@@ -16,7 +16,7 @@ function Casilla({ checked, onChange, children }) {
 
 function BotonTexto({ onClick, children }) {
   return (
-    <button type="button" onClick={onClick} className="text-slate-600 underline hover:text-slate-900 cursor-pointer">
+    <button type="button" onClick={onClick} className="px-1 py-1 text-slate-600 underline hover:text-slate-900 cursor-pointer">
       {children}
     </button>
   )

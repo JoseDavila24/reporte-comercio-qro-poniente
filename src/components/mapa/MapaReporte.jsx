@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
-import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap, useMapEvents } from 'react-leaflet'
 import { POLIGONOS, PUESTOS } from '../../data'
 import { CAPAS_POLIGONO, capaVisualDe, organizacionDe } from '../../utils/catalogos'
 import { estaHabilitado, tieneIncidencia } from '../../utils/indicadores'
@@ -31,9 +31,10 @@ const ZOOM_ETIQUETAS = 17
 const ZOOM_SELECCION = 18
 const DURACION_VUELO = 0.6
 
-// Fracción de la pantalla que cubre el panel expandido en móvil (h-[72vh] en PanelLateral)
+// Fracción de la pantalla que cubre el panel expandido en móvil (h-[72dvh] en PanelLateral)
 const PANEL_MOVIL = 0.72
-const esMovil = () => window.innerWidth < 768
+// Panel como hoja inferior: pantalla angosta, salvo teléfono acostado (variante `horizontal` en index.css)
+const esMovil = () => window.innerWidth < 768 && !(window.innerWidth > window.innerHeight && window.innerHeight <= 500)
 
 const TAM_ICONO = 26
 const TAM_ICONO_SELECCIONADO = 34
@@ -80,6 +81,8 @@ function CapaPoligonos({ data, seleccion, onSeleccionar }) {
       data={data}
       style={f => estiloPoligono(f, f === seleccion ? 'seleccion' : null)}
       onEachFeature={onEachFeature}
+      // El clic en un polígono no llega al mapa (que contrae el panel en móvil)
+      bubblingMouseEvents={false}
     />
   )
 }
@@ -119,6 +122,12 @@ function SeguirSeleccion({ seleccion }) {
       duration: DURACION_VUELO,
     })
   }, [map, seleccion])
+  return null
+}
+
+/** En móvil, tocar el mapa contrae el panel para dejarlo a la vista. */
+function AlTocarMapa({ onTocar }) {
+  useMapEvents({ click: onTocar })
   return null
 }
 
@@ -172,7 +181,7 @@ function puestoVisible(puesto, filtros) {
   return habilitados && (!soloIncidencias || tieneIncidencia(puesto))
 }
 
-export default function MapaReporte({ seleccion, onSeleccionar, onLimpiarSeleccion, filtros }) {
+export default function MapaReporte({ seleccion, onSeleccionar, onLimpiarSeleccion, onTocarMapa, filtros }) {
   const [mapa, setMapa] = useState(null)
 
   function vistaGeneral() {
@@ -194,6 +203,7 @@ export default function MapaReporte({ seleccion, onSeleccionar, onLimpiarSelecci
         <ScaleControl position="bottomleft" imperial={false} />
         <EtiquetasSegunZoom />
         <SeguirSeleccion seleccion={seleccion} />
+        <AlTocarMapa onTocar={onTocarMapa} />
 
         {CAPAS_POLIGONO.filter(c => filtros.poligonos[c.id]).map(c => (
           <CapaPoligonos key={c.id} data={POLIGONOS[c.id]} seleccion={seleccion} onSeleccionar={onSeleccionar} />
