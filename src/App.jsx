@@ -19,8 +19,6 @@ export default function App() {
   const [pestana, setPestana] = useState('resumen')
   const [expandido, setExpandido] = useState(false)
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
-  // Corte anterior cargado para comparar; vive aquí para conservarse al cambiar de pestaña
-  const [corte, setCorte] = useState(null)
 
   const seleccionar = useCallback(feature => {
     setSeleccion(feature)
@@ -47,8 +45,6 @@ export default function App() {
           onCerrarFicha={limpiarSeleccion}
           filtros={filtros}
           setFiltros={setFiltros}
-          corte={corte}
-          setCorte={setCorte}
         />
         <main className="flex-1 print:h-[160mm] print:flex-none print:break-before-page">
           <MapaReporte
