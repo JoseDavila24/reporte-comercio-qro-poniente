@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Teléfono acostado: poca altura, el panel va de lado como en escritorio */
+@custom-variant horizontal (@media (orientation: landscape) and (max-height: 500px) and (max-width: 767px));
+
 html, body, #root {
   height: 100%;
 }
@@ -64,6 +67,11 @@ body {
 /* ── Vista general (zoom bajo): sin etiquetas e íconos más chicos ── */
 .sin-etiquetas .etiqueta-poligono { display: none; }
 .sin-etiquetas .icono-puesto { transform: scale(0.72); }
+
+/* ── Móvil: controles inferiores del mapa por encima del panel contraído (h-[6.5rem] en PanelLateral) ── */
+@media screen and (max-width: 767px) and (orientation: portrait), screen and (max-width: 767px) and (min-height: 501px) {
+  .leaflet-bottom { bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+}
 
 /* ── Impresión ── */
 @media print {

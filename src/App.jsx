@@ -31,8 +31,10 @@ export default function App() {
     setPestana(actual => (actual === 'ficha' ? 'resumen' : actual))
   }, [])
 
+  const contraerPanel = useCallback(() => setExpandido(false), [])
+
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-50 print:h-auto print:w-auto print:overflow-visible print:bg-white">
+    <div className="flex flex-col h-dvh w-screen overflow-hidden bg-slate-50 print:h-auto print:w-auto print:overflow-visible print:bg-white">
       <Encabezado />
       <div className="flex flex-1 min-h-0 print:flex-col">
         <PanelLateral
@@ -51,6 +53,7 @@ export default function App() {
             seleccion={seleccion}
             onSeleccionar={seleccionar}
             onLimpiarSeleccion={limpiarSeleccion}
+            onTocarMapa={contraerPanel}
             filtros={filtros}
           />
         </main>
