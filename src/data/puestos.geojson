@@ -697,7 +697,7 @@
       "properties": {
         "numero": 31,
         "giro": "Elotes",
-        "organizacion": "fecopse",
+        "organizacion": "el-poder-del-comercio",
         "dias": "Lunes, miércoles, jueves, viernes y domingo",
         "hora_inicio": "15:00",
         "hora_fin": "23:00",
@@ -1699,6 +1699,144 @@
         "coordinates": [
           -100.49985367581303,
           20.637580614019342
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GqiqGmhE5hH75eON9FKzfhWtE25FoetF",
+      "properties": {
+        "numero": 75,
+        "giro": "Gorditas de maíz",
+        "organizacion": "fetaq",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "08:00",
+        "hora_fin": "14:00",
+        "estatus": "deshabilitado",
+        "fecha_baja": "2026-12",
+        "incidencia": "",
+        "notas": "El comerciante dejó de instalarse en el punto; se verificó en recorrido que el espacio está libre."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.482991,
+          20.645949
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lkSQMXgfbydBl7TGX9iWFwipjppcrshu",
+      "properties": {
+        "numero": 76,
+        "giro": "Elotes y esquites",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "17:00",
+        "hora_fin": "22:00",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
+        "notas": "Opera con carrito móvil; retira su mobiliario al cierre."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.491327,
+          20.640318
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "qP7Fe3ZwAboz92fUTA1UdiQv3w18ognr",
+      "properties": {
+        "numero": 77,
+        "giro": "Mariscos",
+        "organizacion": "fetaq",
+        "dias": "Miércoles a domingo",
+        "hora_inicio": "13:00",
+        "hora_fin": "19:00",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
+        "notas": "Puesto con toldo y dos mesas; cuenta con contenedor para residuos."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.490228,
+          20.638388
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "xnRBLEAmc3lORmNm5ZBlMDxc6uZWNr8w",
+      "properties": {
+        "numero": 78,
+        "giro": "Frutas y verduras",
+        "organizacion": "fetaq",
+        "dias": "Fines de semana",
+        "hora_inicio": "09:00",
+        "hora_fin": "16:00",
+        "estatus": "deshabilitado",
+        "fecha_baja": "2026-12",
+        "incidencia": "",
+        "notas": "Deshabilitado por exceso de metraje: ocupaba más espacio del autorizado sobre la banqueta. Ya se dejó de poner."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.484028,
+          20.640733
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RaOxcHy1NP9YVmOluR4uUd0R22QHTX4h",
+      "properties": {
+        "numero": 79,
+        "giro": "Preparados para micheladas",
+        "organizacion": "el-poder-del-comercio",
+        "dias": "Jueves a domingo",
+        "hora_inicio": "16:00",
+        "hora_fin": "22:00",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
+        "notas": "Venta de vasos preparados y escarchados; no vende bebidas alcohólicas en el punto."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.481386,
+          20.641256
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rUvubNuYSFg7wPH5zZVLZAIVbMM6d9Zf",
+      "properties": {
+        "numero": 80,
+        "giro": "Tacos",
+        "organizacion": "el-poder-del-comercio",
+        "dias": "Martes a domingo",
+        "hora_inicio": "18:00",
+        "hora_fin": "23:30",
+        "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Construcción de piedra sobre la vía pública",
+        "notas": "Se habló con los responsables para que retiren la construcción de piedra que levantaron sobre la vía pública."
+      },
+      "geometry": {
+        "coordinates": [
+          -100.479908,
+          20.646501
         ],
         "type": "Point"
       }
