@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap } from 'react-leaflet'
-import { infoOrganizacion, infoTipo, CAPAS_POLIGONO } from '../../utils/coloresOrganizaciones'
-import { DATOS, tieneIncidencia, estaHabilitado } from '../../utils/indicadores'
+import { POLIGONOS, PUESTOS } from '../../data'
+import { CAPAS_POLIGONO, organizacionDe, tipoDe } from '../../utils/catalogos'
+import { estaHabilitado, tieneIncidencia } from '../../utils/indicadores'
 import { htmlIconoPuesto } from '../../utils/iconoPuesto'
 
 const MAPAS_BASE = [
@@ -18,95 +19,115 @@ const MAPAS_BASE = [
   },
 ]
 
-function estilo(feature, estado) {
-  const t = infoTipo(feature.properties.tipo)
+// Encuadre que abarca todos los elementos del reporte
+const LIMITES = L.geoJSON({
+  type: 'FeatureCollection',
+  features: [...Object.values(POLIGONOS).flatMap(c => c.features), ...PUESTOS],
+}).getBounds()
+const MARGEN_ENCUADRE = { padding: [24, 24] }
+
+// Por debajo de este zoom las etiquetas de los polígonos se enciman
+const ZOOM_ETIQUETAS = 17
+const ZOOM_SELECCION = 18
+const DURACION_VUELO = 0.6
+
+// Fracción de la pantalla que cubre el panel expandido en móvil (h-[72vh] en PanelLateral)
+const PANEL_MOVIL = 0.72
+const esMovil = () => window.innerWidth < 768
+
+const TAM_ICONO = 26
+const TAM_ICONO_SELECCIONADO = 34
+
+function estiloPoligono(feature, estado) {
+  const { color, punteado } = tipoDe(feature)
   return {
-    color:       t.color,
-    fillColor:   t.color,
+    color,
+    fillColor:   color,
     weight:      estado === 'seleccion' ? 4 : estado === 'hover' ? 3 : 2,
-    opacity:     1,
     fillOpacity: estado === 'seleccion' ? 0.4 : estado === 'hover' ? 0.3 : 0.18,
-    dashArray:   t.punteado ? '6 5' : null,
+    dashArray:   punteado ? '6 5' : null,
   }
 }
 
 function CapaPoligonos({ data, seleccion, onSeleccionar }) {
   const capaRef = useRef(null)
+  // Los manejadores de Leaflet se registran una sola vez; leen los valores actuales por ref
   const seleccionRef = useRef(seleccion)
   const onSeleccionarRef = useRef(onSeleccionar)
 
-  // Reaplica estilos cuando cambia la selección (incluida la de otras capas)
   useEffect(() => {
     seleccionRef.current = seleccion
     onSeleccionarRef.current = onSeleccionar
-    capaRef.current?.eachLayer(l => {
-      const sel = l.feature === seleccion
-      l.setStyle(estilo(l.feature, sel ? 'seleccion' : null))
-      if (sel) l.bringToFront()
+    capaRef.current?.eachLayer(capa => {
+      const seleccionada = capa.feature === seleccion
+      capa.setStyle(estiloPoligono(capa.feature, seleccionada ? 'seleccion' : null))
+      if (seleccionada) capa.bringToFront()
     })
   }, [seleccion, onSeleccionar])
 
-  function onEachFeature(feature, layer) {
-    if (feature.properties?.nombre) {
-      layer.bindTooltip(feature.properties.nombre, { permanent: true, direction: 'center', className: 'etiqueta-poligono' })
-    }
-    layer.on({
-      mouseover: e => { if (seleccionRef.current !== feature) e.target.setStyle(estilo(feature, 'hover')) },
-      mouseout:  e => { if (seleccionRef.current !== feature) e.target.setStyle(estilo(feature, null)) },
+  function onEachFeature(feature, capa) {
+    capa.bindTooltip(feature.properties.nombre, { permanent: true, direction: 'center', className: 'etiqueta-poligono' })
+    capa.on({
+      mouseover: () => { if (seleccionRef.current !== feature) capa.setStyle(estiloPoligono(feature, 'hover')) },
+      mouseout:  () => { if (seleccionRef.current !== feature) capa.setStyle(estiloPoligono(feature, null)) },
       click:     () => onSeleccionarRef.current(feature),
     })
   }
 
-  return <GeoJSON ref={capaRef} data={data} style={f => estilo(f, f === seleccion ? 'seleccion' : null)} onEachFeature={onEachFeature} />
+  return (
+    <GeoJSON
+      ref={capaRef}
+      data={data}
+      style={f => estiloPoligono(f, f === seleccion ? 'seleccion' : null)}
+      onEachFeature={onEachFeature}
+    />
+  )
 }
 
-// Por debajo de este zoom las etiquetas de los polígonos se enciman
-const ZOOM_ETIQUETAS = 17
-
-function ControlVista({ limites, seleccion, vistaGeneral }) {
+/** Oculta las etiquetas de los polígonos cuando el zoom es bajo. */
+function EtiquetasSegunZoom() {
   const map = useMap()
-
   useEffect(() => {
     const actualizar = () => map.getContainer().classList.toggle('sin-etiquetas', map.getZoom() < ZOOM_ETIQUETAS)
     actualizar()
     map.on('zoomend', actualizar)
     return () => map.off('zoomend', actualizar)
   }, [map])
-
-  useEffect(() => {
-    map.fitBounds(limites, { padding: [24, 24] })
-  }, [map, limites, vistaGeneral])
-
-  useEffect(() => {
-    if (!seleccion) return
-    const movil = window.innerWidth < 768
-    if (seleccion.geometry?.type === 'Point') {
-      const [lng, lat] = seleccion.geometry.coordinates
-      const zoom = Math.max(map.getZoom(), 18)
-      // En móvil el panel tapa la parte baja: se desplaza el centro hacia abajo
-      const centro = movil
-        ? map.unproject(map.project([lat, lng], zoom).add([0, window.innerHeight * 0.3]), zoom)
-        : [lat, lng]
-      map.flyTo(centro, zoom, { duration: 0.6 })
-      return
-    }
-    map.flyToBounds(L.geoJSON(seleccion).getBounds(), {
-      paddingTopLeft: [40, 40],
-      paddingBottomRight: [40, movil ? window.innerHeight * 0.72 : 40],
-      maxZoom: 18,
-      duration: 0.6,
-    })
-  }, [map, seleccion])
-
   return null
 }
 
-// Se cachean los íconos para no recrearlos en cada render
+/** Centra el mapa en el elemento seleccionado, dejando libre la zona que tapa el panel en móvil. */
+function SeguirSeleccion({ seleccion }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!seleccion) return
+    const movil = esMovil()
+
+    if (seleccion.geometry.type === 'Point') {
+      const [lng, lat] = seleccion.geometry.coordinates
+      const zoom = Math.max(map.getZoom(), ZOOM_SELECCION)
+      const desplazamiento = movil ? window.innerHeight * PANEL_MOVIL / 2 : 0
+      const centro = map.unproject(map.project([lat, lng], zoom).add([0, desplazamiento]), zoom)
+      map.flyTo(centro, zoom, { duration: DURACION_VUELO })
+      return
+    }
+
+    map.flyToBounds(L.geoJSON(seleccion).getBounds(), {
+      paddingTopLeft: [40, 40],
+      paddingBottomRight: [40, movil ? window.innerHeight * PANEL_MOVIL : 40],
+      maxZoom: ZOOM_SELECCION,
+      duration: DURACION_VUELO,
+    })
+  }, [map, seleccion])
+  return null
+}
+
+// Un ícono por combinación de opciones, para no recrearlos en cada render
 const cacheIconos = new Map()
 function iconoPuesto(opciones) {
   const clave = JSON.stringify(opciones)
   if (!cacheIconos.has(clave)) {
-    const tam = opciones.seleccionado ? 34 : 26
+    const tam = opciones.seleccionado ? TAM_ICONO_SELECCIONADO : TAM_ICONO
     cacheIconos.set(clave, L.divIcon({
       html: htmlIconoPuesto({ ...opciones, tam }),
       className: 'marcador-puesto',
@@ -119,57 +140,77 @@ function iconoPuesto(opciones) {
 
 function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
   const [lng, lat] = feature.geometry.coordinates
-  const p = feature.properties
+  const { giro, nombre } = feature.properties
   const habilitado = estaHabilitado(feature)
-  const org = infoOrganizacion(p.organizacion)
+  const icono = iconoPuesto({
+    color: organizacionDe(feature).color,
+    habilitado,
+    incidencia: tieneIncidencia(feature),
+    seleccionado,
+  })
+
   return (
     <Marker
       position={[lat, lng]}
-      icon={iconoPuesto({ color: org.color, habilitado, incidencia: tieneIncidencia(feature), seleccionado })}
+      icon={icono}
+      // Los deshabilitados quedan debajo de los habilitados; el seleccionado, encima de todos
       zIndexOffset={seleccionado ? 1000 : habilitado ? 0 : -500}
       eventHandlers={{ click: () => onSeleccionar(feature) }}
-      keyboard
-      title={p.giro}
     >
       <Tooltip direction="top" offset={[0, -14]}>
-        <span className="font-medium">{p.giro || p.nombre}</span>
+        <span className="font-medium">{giro || nombre}</span>
         {!habilitado && <span className="text-slate-500"> · deshabilitado</span>}
       </Tooltip>
     </Marker>
   )
 }
 
-export default function MapaReporte({ seleccion, onSeleccionar, filtros, vistaGeneral }) {
-  const limites = useMemo(() => L.geoJSON({
-    type: 'FeatureCollection',
-    features: Object.values(DATOS).flatMap(d => d.features),
-  }).getBounds(), [])
+function puestoVisible(puesto, filtros) {
+  const { habilitados, deshabilitados, soloIncidencias, organizaciones } = filtros
+  if (!organizaciones.has(organizacionDe(puesto).clave)) return false
+  if (!estaHabilitado(puesto)) return deshabilitados
+  return habilitados && (!soloIncidencias || tieneIncidencia(puesto))
+}
 
-  const puestos = DATOS.puestos.features.filter(f => {
-    if (!filtros.organizaciones.has(f.properties.organizacion || 'Desconocido')) return false
-    if (!estaHabilitado(f)) return filtros.mostrarDeshabilitados
-    return !filtros.soloIncidencias || tieneIncidencia(f)
-  })
+export default function MapaReporte({ seleccion, onSeleccionar, onLimpiarSeleccion, filtros }) {
+  const [mapa, setMapa] = useState(null)
 
+  function vistaGeneral() {
+    onLimpiarSeleccion()
+    mapa?.flyToBounds(LIMITES, { ...MARGEN_ENCUADRE, duration: DURACION_VUELO })
+  }
+
+  // `isolate` contiene los z-index de Leaflet para que no se encimen al panel móvil
   return (
-    <MapContainer center={limites.getCenter()} zoom={16} className="h-full w-full" scrollWheelZoom>
-      <LayersControl position="topright">
-        {MAPAS_BASE.map((m, i) => (
-          <LayersControl.BaseLayer key={m.nombre} name={m.nombre} checked={i === 0}>
-            <TileLayer url={m.url} attribution={m.attribution} maxZoom={20} maxNativeZoom={19} />
-          </LayersControl.BaseLayer>
+    <div className="relative isolate h-full">
+      <MapContainer ref={setMapa} bounds={LIMITES} boundsOptions={MARGEN_ENCUADRE} className="h-full w-full">
+        <LayersControl position="topright">
+          {MAPAS_BASE.map((m, i) => (
+            <LayersControl.BaseLayer key={m.nombre} name={m.nombre} checked={i === 0}>
+              <TileLayer url={m.url} attribution={m.attribution} maxZoom={20} maxNativeZoom={19} />
+            </LayersControl.BaseLayer>
+          ))}
+        </LayersControl>
+        <ScaleControl position="bottomleft" imperial={false} />
+        <EtiquetasSegunZoom />
+        <SeguirSeleccion seleccion={seleccion} />
+
+        {CAPAS_POLIGONO.filter(c => filtros.poligonos[c.id]).map(c => (
+          <CapaPoligonos key={c.id} data={POLIGONOS[c.id]} seleccion={seleccion} onSeleccionar={onSeleccionar} />
         ))}
-      </LayersControl>
-      <ScaleControl position="bottomleft" imperial={false} />
-      <ControlVista limites={limites} seleccion={seleccion} vistaGeneral={vistaGeneral} />
 
-      {CAPAS_POLIGONO.filter(c => filtros.capas[c.id]).map(c => (
-        <CapaPoligonos key={c.id} data={DATOS[c.id]} seleccion={seleccion} onSeleccionar={onSeleccionar} />
-      ))}
+        {PUESTOS.filter(f => puestoVisible(f, filtros.puestos)).map(f => (
+          <MarcadorPuesto key={f.id ?? f.geometry.coordinates.join()} feature={f} seleccionado={f === seleccion} onSeleccionar={onSeleccionar} />
+        ))}
+      </MapContainer>
 
-      {filtros.capas.puestos && puestos.map(f => (
-        <MarcadorPuesto key={f.id ?? f.geometry.coordinates.join(',')} feature={f} seleccionado={f === seleccion} onSeleccionar={onSeleccionar} />
-      ))}
-    </MapContainer>
+      <button
+        type="button"
+        onClick={vistaGeneral}
+        className="absolute top-[10px] left-[54px] z-[1000] rounded border-2 border-black/20 bg-white bg-clip-padding px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50 cursor-pointer print:hidden"
+      >
+        Vista general
+      </button>
+    </div>
   )
 }

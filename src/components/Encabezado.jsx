@@ -1,4 +1,4 @@
-import { REPORTE } from '../../config/reporte'
+import { REPORTE } from '../config/reporte'
 
 export default function Encabezado() {
   const meta = [

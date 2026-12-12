@@ -57,8 +57,26 @@ Cada puesto en `puestos-via-publica.geojson` lleva estos campos:
 
 Una incidencia que no coincide con ninguna aparece en la lista con su texto tal cual.
 
-- Organizaciones y colores: `src/utils/coloresOrganizaciones.js`
-- Fecha de corte, área responsable y fuente: `src/config/reporte.js`
+### Organizaciones
+
+Las organizaciones, sus nombres y colores están en `src/utils/catalogos.js`. Un
+puesto cuya organización no esté en el catálogo se cuenta como "Sin identificar".
+
+## Estructura
+
+```
+src/
+├── config/reporte.js       Fecha de corte, área responsable y fuente
+├── data/                   GeoJSON, catálogo de problemáticas e index.js que los carga
+├── utils/
+│   ├── catalogos.js        Organizaciones y capas de polígonos (colores y etiquetas)
+│   ├── indicadores.js      Cálculo de todos los indicadores del resumen
+│   └── iconoPuesto.js      Ícono de local de los puestos
+└── components/
+    ├── Encabezado.jsx
+    ├── mapa/MapaReporte.jsx
+    └── panel/              Panel lateral: resumen, fichas, capas y piezas de interfaz
+```
 
 ## Desarrollo
 
