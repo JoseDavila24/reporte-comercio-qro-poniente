@@ -151,6 +151,20 @@ Ambos usan el mismo esquema de zona; la geometría es un `Polygon`.
 3. **Incidencia:** escríbela en `incidencia`; bórrala (`""`) cuando ya no aplique.
 4. Actualiza `fecha_corte` en `reporte.json`.
 5. Corre `npm run validar`.
+6. Abre el reporte y usa **Descargar datos** para guardar la captura del mes.
+
+## Captura de datos
+
+El botón **Descargar datos** (junto a *Imprimir / PDF*) descarga
+`captura-reporte-AAAA-MM-DD-HHMM.json` con la fecha y hora del momento:
+
+- `encabezado`: `generado` (ISO), `generado_texto` (legible) y los datos de `reporte.json`.
+- `indicadores`: totales y `puestos_por_organizacion` (habilitados,
+  deshabilitados y con incidencia por organización).
+- `datos`: catálogo de organizaciones y todas las capas completas, tal como
+  están en `src/data`.
+
+Dos capturas de meses distintos se pueden comparar entre sí (a mano o con IA).
 
 ## Estructura del código
 
