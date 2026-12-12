@@ -8,8 +8,7 @@ predios propuestos para reubicación.
 ## Contenido del reporte
 
 - **Resumen**: indicadores clave, zonas de atención, puestos por organización,
-  incidencias y comparación de los predios propuestos contra la superficie
-  ocupada hoy.
+  problemáticas comunes y predios propuestos para reubicación.
 - **Ficha**: datos de cada polígono (operación, problemáticas, quejas con folio,
   acciones, evidencia fotográfica).
 - **Capas**: mostrar u ocultar polígonos y filtrar puestos por organización o
@@ -28,6 +27,7 @@ Todos los indicadores se calculan a partir de los archivos GeoJSON
 | `src/data/tianguis-cercanos.geojson` | Tianguis cercanos |
 | `src/data/propuesta-reubicacion.geojson` | Predios propuestos para reubicación |
 | `src/data/puestos-via-publica.geojson` | Puestos (giro, organización, horario, incidencia) |
+| `src/data/problematicas-comunes.json` | Catálogo de problemáticas comunes y sus notas |
 
 ### Actualización mensual de puestos
 
@@ -45,6 +45,18 @@ Cada puesto en `puestos-via-publica.geojson` lleva estos campos:
 - **Puesto nuevo:** agrégalo con los mismos campos que los demás. Si le falta
   `estatus`, se considera habilitado.
 - Actualiza la **fecha de corte** en `src/config/reporte.js`.
+
+### Problemáticas comunes
+
+`src/data/problematicas-comunes.json` agrupa las incidencias de los puestos
+(campo `denuncia`) en problemáticas comunes. Cada una tiene:
+
+- `titulo`: cómo aparece en el reporte.
+- `palabras_clave`: si el texto de `denuncia` de un puesto contiene alguna, se
+  cuenta en esta problemática (p. ej. `"basura"` agrupa "Deja basura" y "Dejan basura").
+- `nota`: descripción detallada de la problemática; se muestra debajo del título.
+
+Una incidencia que no coincide con ninguna aparece en la lista con su texto tal cual.
 
 - Organizaciones y colores: `src/utils/coloresOrganizaciones.js`
 - Fecha de corte, área responsable y fuente: `src/config/reporte.js`
