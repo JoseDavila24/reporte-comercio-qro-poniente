@@ -1,8 +1,8 @@
-import { REPORTE } from '../config/reporte'
+import { REPORTE } from '../data'
 
 export default function Encabezado() {
   const meta = [
-    REPORTE.fechaCorte && ['Fecha de corte', REPORTE.fechaCorte],
+    REPORTE.fecha_corte && ['Fecha de corte', REPORTE.fecha_corte],
     REPORTE.elaboro    && ['Elaboró', REPORTE.elaboro],
   ].filter(Boolean)
 
@@ -11,7 +11,7 @@ export default function Encabezado() {
       <div className="flex items-center justify-between gap-4 px-4 md:px-6 py-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 print:text-slate-600">
-            {REPORTE.tipoDocumento} · {REPORTE.municipio}
+            {REPORTE.tipo_documento} · {REPORTE.municipio}
           </p>
           <h1 className="text-base md:text-lg font-semibold leading-tight truncate">
             {REPORTE.titulo}

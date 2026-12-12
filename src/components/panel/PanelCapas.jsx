@@ -32,11 +32,11 @@ export default function PanelCapas({ filtros, setFiltros }) {
   const cambiarPuestos = cambios =>
     setFiltros(f => ({ ...f, puestos: { ...f.puestos, ...cambios } }))
 
-  const cambiarOrganizacion = (clave, visible) =>
+  const cambiarOrganizacion = (id, visible) =>
     setFiltros(f => {
       const organizaciones = new Set(f.puestos.organizaciones)
-      if (visible) organizaciones.add(clave)
-      else organizaciones.delete(clave)
+      if (visible) organizaciones.add(id)
+      else organizaciones.delete(id)
       return { ...f, puestos: { ...f.puestos, organizaciones } }
     })
 
@@ -75,19 +75,19 @@ export default function PanelCapas({ filtros, setFiltros }) {
         <div className="mt-3 flex items-center justify-between">
           <p className="text-xs font-medium text-slate-600">Organización</p>
           <div className="flex gap-2 text-[11px]">
-            <BotonTexto onClick={() => cambiarPuestos({ organizaciones: new Set(OPCIONES_ORGANIZACION.map(o => o.clave)) })}>Todas</BotonTexto>
+            <BotonTexto onClick={() => cambiarPuestos({ organizaciones: new Set(OPCIONES_ORGANIZACION.map(o => o.id)) })}>Todas</BotonTexto>
             <BotonTexto onClick={() => cambiarPuestos({ organizaciones: new Set() })}>Ninguna</BotonTexto>
           </div>
         </div>
         <div className={hayPuestosVisibles ? '' : 'opacity-50 pointer-events-none'}>
           {OPCIONES_ORGANIZACION.map(o => {
-            const deshabilitados = I.deshabilitadosPorOrganizacion[o.clave]
+            const deshabilitados = I.deshabilitadosPorOrganizacion[o.id]
             return (
-              <Casilla key={o.clave} checked={puestos.organizaciones.has(o.clave)} onChange={v => cambiarOrganizacion(o.clave, v)}>
+              <Casilla key={o.nombre} checked={puestos.organizaciones.has(o.id)} onChange={v => cambiarOrganizacion(o.id, v)}>
                 <PuntoColor color={o.color} className="w-3 h-3" />
                 <span className="flex-1">{o.nombre}</span>
                 <span className="tabular-nums text-xs text-slate-500">
-                  {I.habilitadosPorOrganizacion[o.clave] ?? 0}
+                  {I.habilitadosPorOrganizacion[o.id] ?? 0}
                   {deshabilitados > 0 && <span className="text-slate-400"> +{deshabilitados} desh.</span>}
                 </span>
               </Casilla>

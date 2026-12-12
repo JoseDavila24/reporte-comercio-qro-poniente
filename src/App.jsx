@@ -10,7 +10,7 @@ const FILTROS_INICIALES = {
     habilitados:     true,
     deshabilitados:  true,
     soloIncidencias: false,
-    organizaciones:  new Set(OPCIONES_ORGANIZACION.map(o => o.clave)),
+    organizaciones:  new Set(OPCIONES_ORGANIZACION.map(o => o.id)),
   },
 }
 

@@ -1,16 +1,27 @@
 // Punto único de carga de los datos del reporte.
-import corredorPenaflor     from './corredor-penaflor.geojson'
-import tianguisCercanos     from './tianguis-cercanos.geojson'
-import propuestaReubicacion from './propuesta-reubicacion.geojson'
-import puestosViaPublica    from './puestos-via-publica.geojson'
+// El esquema de cada archivo está documentado en el README y lo comprueba scripts/validar-datos.js.
+import predioOcupado      from './predio-ocupado.geojson'
+import tianguis           from './tianguis.geojson'
+import prediosReubicacion from './predios-reubicacion.geojson'
+import puestos            from './puestos.geojson'
 
-export { default as PROBLEMATICAS_COMUNES } from './problematicas-comunes.json'
+export { default as REPORTE } from './reporte.json'
+export { default as ORGANIZACIONES } from './organizaciones.json'
 
-// Colecciones de polígonos, por id de capa (ver CAPAS_POLIGONO en utils/catalogos.js)
+// Polígonos por id de capa. El archivo define a qué capa pertenece cada polígono.
 export const POLIGONOS = {
-  corredorPrincipal: corredorPenaflor,
-  tianguis:          tianguisCercanos,
-  propuestas:        propuestaReubicacion,
+  predioOcupado:      predioOcupado.features,
+  tianguis:           tianguis.features,
+  prediosReubicacion: prediosReubicacion.features,
 }
 
-export const PUESTOS = puestosViaPublica.features
+export const PUESTOS = puestos.features
+
+const CAPA_POR_POLIGONO = new Map(
+  Object.entries(POLIGONOS).flatMap(([capa, features]) => features.map(f => [f, capa])),
+)
+
+/** Id de la capa a la que pertenece un polígono. */
+export function capaDe(poligono) {
+  return CAPA_POR_POLIGONO.get(poligono)
+}

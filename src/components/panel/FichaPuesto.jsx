@@ -1,5 +1,5 @@
 import { organizacionDe } from '../../utils/catalogos'
-import { estaHabilitado, tieneIncidencia, problematicaDe } from '../../utils/indicadores'
+import { estaHabilitado, tieneIncidencia, mes } from '../../utils/indicadores'
 import { Seccion, Etiqueta, CabeceraFicha, ListaDatos, PuntoColor } from './ui'
 import IconoPuesto from './IconoPuesto'
 
@@ -8,14 +8,13 @@ export default function FichaPuesto({ feature, onCerrar }) {
   const org = organizacionDe(feature)
   const habilitado = estaHabilitado(feature)
   const incidencia = tieneIncidencia(feature)
-  const notas = p.notas?.trim()
   const [lng, lat] = feature.geometry.coordinates
 
   const datos = [
     ['Organización', <span className="inline-flex items-center gap-1.5"><PuntoColor color={org.color} />{org.nombre}</span>],
     ['Giro', p.giro],
-    ['Horario', p.horario],
     ['Días', p.dias],
+    ['Horario', `${p.hora_inicio} – ${p.hora_fin} h`],
     ['Ubicación', (
       <a
         href={`https://www.google.com/maps?q=${lat},${lng}`}
@@ -31,23 +30,23 @@ export default function FichaPuesto({ feature, onCerrar }) {
   return (
     <div>
       <CabeceraFicha
-        titulo={p.giro || 'Sin giro registrado'}
-        subtitulo={`${p.nombre} · Puesto en vía pública`}
+        titulo={p.giro}
+        subtitulo={`Puesto ${p.numero} · Puesto en vía pública`}
         icono={<IconoPuesto color={org.color} habilitado={habilitado} tam={30} />}
         onCerrar={onCerrar}
       >
         <div className="mt-2.5 flex flex-wrap gap-1">
           {habilitado
             ? <Etiqueta tono="ok">Habilitado</Etiqueta>
-            : <Etiqueta>Deshabilitado · ya no se instala</Etiqueta>}
+            : <Etiqueta>Deshabilitado desde {mes(p.fecha_baja)}</Etiqueta>}
           {incidencia && <Etiqueta tono="alerta">Con incidencia</Etiqueta>}
         </div>
       </CabeceraFicha>
 
-      {(notas || !habilitado) && (
+      {(p.notas || !habilitado) && (
         <Seccion titulo="Notas">
-          {notas
-            ? <p className="text-sm text-slate-800 leading-relaxed">{notas}</p>
+          {p.notas
+            ? <p className="text-sm text-slate-800 leading-relaxed">{p.notas}</p>
             : <p className="text-xs italic text-slate-500">Sin nota sobre el motivo del retiro.</p>}
         </Seccion>
       )}
@@ -57,8 +56,8 @@ export default function FichaPuesto({ feature, onCerrar }) {
       </Seccion>
 
       {incidencia && (
-        <Seccion titulo="Incidencia registrada">
-          <p className="text-sm text-red-800">{problematicaDe(feature).titulo}</p>
+        <Seccion titulo="Incidencia">
+          <p className="text-sm text-red-800">{p.incidencia}</p>
           {!habilitado && <p className="mt-1 text-xs text-slate-500">Registrada cuando el puesto estaba habilitado.</p>}
         </Seccion>
       )}

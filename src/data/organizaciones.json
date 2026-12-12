@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fecopse",
+    "nombre": "FECOPSE",
+    "color": "#1e3a8a"
+  },
+  {
+    "id": "fetaq",
+    "nombre": "FETAQ",
+    "color": "#a855f7"
+  },
+  {
+    "id": "ignacio-zaragoza",
+    "nombre": "Ignacio Zaragoza",
+    "color": "#ca8a04"
+  },
+  {
+    "id": "francisco-villa",
+    "nombre": "Francisco Villa",
+    "color": "#dc2626"
+  },
+  {
+    "id": "queretaro-de-arteaga",
+    "nombre": "Querétaro de Arteaga",
+    "color": "#3b82f6"
+  },
+  {
+    "id": "28-de-octubre",
+    "nombre": "28 de Octubre",
+    "color": "#15803d"
+  }
+]

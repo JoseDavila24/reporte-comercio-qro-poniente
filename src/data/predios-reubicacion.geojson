@@ -1,0 +1,157 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2N1UiH85jHSbQuEgQ5UQBSkLpltAMhYH",
+      "properties": {
+        "nombre": "Predio 1",
+        "ubicacion": "Av. de la Cantera esquina Blvd. Peñaflor, Valle de Santiago 3ra Sección",
+        "superficie_m2": 2085,
+        "medidas": "15 × 139 m",
+        "fotos_url": "https://drive.google.com/file/d/1EdkahE1ddIe86hFEKRS6goGhgxsUvpju/view?usp=sharing"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -100.49077389952903,
+              20.640378845108856
+            ],
+            [
+              -100.49090873513813,
+              20.640322549096894
+            ],
+            [
+              -100.4914169616653,
+              20.641516408332052
+            ],
+            [
+              -100.49129249802617,
+              20.64158046880712
+            ],
+            [
+              -100.49077389952903,
+              20.640378845108856
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "0wVjHtC77YP90NJvI9ssP9H1tKjVXbhX",
+      "properties": {
+        "nombre": "Predio 2",
+        "ubicacion": "Av. de la Cantera casi esquina Cto. Puerta del Sol, Valle de Santiago 3ra Sección",
+        "superficie_m2": 1248,
+        "medidas": "16 × 78 m",
+        "fotos_url": "https://drive.google.com/file/d/1m-wWeX2WYlWAQCsdX36kVcBuhnA0AvTO/view?usp=drive_link"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -100.4902359,
+              20.6391066
+            ],
+            [
+              -100.4903633,
+              20.6390564
+            ],
+            [
+              -100.4901434,
+              20.6385908
+            ],
+            [
+              -100.4900294,
+              20.6386334
+            ],
+            [
+              -100.4902359,
+              20.6391066
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LQPuF0NNgtuR3SwJzetboKbHXmeJVfHI",
+      "properties": {
+        "nombre": "Predio 3",
+        "ubicacion": "Cto. Puertas del Sol esquina Blvd. Peñaflor",
+        "superficie_m2": 3420,
+        "medidas": "57 × 60 m",
+        "fotos_url": "https://drive.google.com/file/d/1BHBPfob9lzQjyi05L29XpeHuLaKpaOIE/view?usp=drive_link"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -100.4822357,
+              20.6438009
+            ],
+            [
+              -100.482752,
+              20.6436063
+            ],
+            [
+              -100.4825334,
+              20.6431345
+            ],
+            [
+              -100.4820197,
+              20.6433403
+            ],
+            [
+              -100.4822357,
+              20.6438009
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3wLVGCmLrwr6vbKWrVOQqOp6PAAkPuRA",
+      "properties": {
+        "nombre": "Predio 4",
+        "ubicacion": "Blvd. Peñaflor esquina Punta Norte, Valle de Santiago 3ra Sección",
+        "superficie_m2": 1037,
+        "medidas": "",
+        "fotos_url": "https://drive.google.com/file/d/1UbYwVtuvtQpRj3L6HXLlX4YPPdU8iyQP/view?usp=drive_link"
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -100.4851065,
+              20.6444624
+            ],
+            [
+              -100.4854337,
+              20.6443569
+            ],
+            [
+              -100.4850663,
+              20.6435136
+            ],
+            [
+              -100.4847444,
+              20.6436065
+            ],
+            [
+              -100.4851065,
+              20.6444624
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      }
+    }
+  ]
+}
