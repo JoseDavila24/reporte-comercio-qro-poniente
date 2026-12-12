@@ -816,10 +816,10 @@
         "dias": "Lunes a domingo",
         "hora_inicio": "07:00",
         "hora_fin": "15:00",
-        "estatus": "habilitado",
-        "fecha_baja": "",
-        "incidencia": "Excede el metraje",
-        "notas": ""
+        "estatus": "deshabilitado",
+        "fecha_baja": "2026-12",
+        "incidencia": "",
+        "notas": "Deshabilitado por exceso de metraje: se retiró y ya se dejó de poner."
       },
       "geometry": {
         "coordinates": [
@@ -1138,10 +1138,10 @@
         "dias": "Domingos",
         "hora_inicio": "07:00",
         "hora_fin": "15:00",
-        "estatus": "habilitado",
-        "fecha_baja": "",
-        "incidencia": "Excede el metraje",
-        "notas": ""
+        "estatus": "deshabilitado",
+        "fecha_baja": "2026-12",
+        "incidencia": "",
+        "notas": "Deshabilitado por exceso de metraje: se retiró y ya se dejó de poner."
       },
       "geometry": {
         "coordinates": [
@@ -1184,10 +1184,10 @@
         "dias": "Lunes a domingo",
         "hora_inicio": "07:00",
         "hora_fin": "15:00",
-        "estatus": "habilitado",
-        "fecha_baja": "",
+        "estatus": "deshabilitado",
+        "fecha_baja": "2026-12",
         "incidencia": "",
-        "notas": ""
+        "notas": "Deshabilitado porque su ubicación era riesgosa para estar en vía pública."
       },
       "geometry": {
         "coordinates": [
