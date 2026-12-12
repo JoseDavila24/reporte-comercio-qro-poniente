@@ -2,17 +2,18 @@
   "type": "FeatureCollection",
   "features": [
     {
-      "id": "EgfIujXNtr5a8DIhv5Ou6mKLT7PDgc8e",
       "type": "Feature",
+      "id": "EgfIujXNtr5a8DIhv5Ou6mKLT7PDgc8e",
       "properties": {
-        "nombre": "Puesto 1",
-        "giro": "Tacos de Mixiote",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "numero": 1,
+        "giro": "Tacos de mixiote",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -24,17 +25,18 @@
       }
     },
     {
-      "id": "ZFJS5vughMtmVmWqOj40dHe9ldM4iPdw",
       "type": "Feature",
+      "id": "ZFJS5vughMtmVmWqOj40dHe9ldM4iPdw",
       "properties": {
-        "nombre": "Puesto 2",
+        "numero": 2,
         "giro": "Flores",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -46,17 +48,18 @@
       }
     },
     {
-      "id": "q0IPIdeiKaARvqkTKb29b13LgD4fFkej",
       "type": "Feature",
+      "id": "q0IPIdeiKaARvqkTKb29b13LgD4fFkej",
       "properties": {
-        "nombre": "Puesto 3",
+        "numero": 3,
         "giro": "Tacos y gorditas",
-        "organizacion": "Francisco Villa",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "francisco-villa",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -68,17 +71,18 @@
       }
     },
     {
-      "id": "HM0j8PBKIVwOCteD9FSOFaKPXDEAUcfV",
       "type": "Feature",
+      "id": "HM0j8PBKIVwOCteD9FSOFaKPXDEAUcfV",
       "properties": {
-        "nombre": "Puesto 4",
+        "numero": 4,
         "giro": "Tacos de asada",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -90,17 +94,18 @@
       }
     },
     {
-      "id": "ZiPZjgmeIhQv0vnI0nAwshGR19R2Jqij",
       "type": "Feature",
+      "id": "ZiPZjgmeIhQv0vnI0nAwshGR19R2Jqij",
       "properties": {
-        "nombre": "Puesto 5",
+        "numero": 5,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -112,17 +117,18 @@
       }
     },
     {
-      "id": "CTIEaMHvcP1dkXAXwfk0gmD16Nywp6SR",
       "type": "Feature",
+      "id": "CTIEaMHvcP1dkXAXwfk0gmD16Nywp6SR",
       "properties": {
-        "nombre": "Puesto 6",
+        "numero": 6,
         "giro": "Tacos de canasta",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -134,17 +140,18 @@
       }
     },
     {
-      "id": "Pex25Ljm65WgXqqJI0ZBpeULt4c4pdcM",
       "type": "Feature",
+      "id": "Pex25Ljm65WgXqqJI0ZBpeULt4c4pdcM",
       "properties": {
-        "nombre": "Puesto 7",
+        "numero": 7,
         "giro": "Flores",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -156,17 +163,18 @@
       }
     },
     {
-      "id": "VGJpGzgXdrhbtboqxhC0JMS1VfVmqU7g",
       "type": "Feature",
+      "id": "VGJpGzgXdrhbtboqxhC0JMS1VfVmqU7g",
       "properties": {
-        "nombre": "Puesto 8",
+        "numero": 8,
         "giro": "Carne y queso",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -178,17 +186,18 @@
       }
     },
     {
-      "id": "3dIunvF3ulFcUruVy2ubXI4nOuq3fDO2",
       "type": "Feature",
+      "id": "3dIunvF3ulFcUruVy2ubXI4nOuq3fDO2",
       "properties": {
-        "nombre": "Puesto 9",
+        "numero": 9,
         "giro": "Aguas de temporada",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "Dejan basura",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -200,17 +209,18 @@
       }
     },
     {
-      "id": "eWUEA0stx3aJq7nLgnQZ2cFgUraqu7fB",
       "type": "Feature",
+      "id": "eWUEA0stx3aJq7nLgnQZ2cFgUraqu7fB",
       "properties": {
-        "nombre": "Puesto 10",
+        "numero": 10,
         "giro": "Carnitas",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -222,17 +232,18 @@
       }
     },
     {
-      "id": "rl426mritc7nnt73tV0ZefeVxWlkkbQ4",
       "type": "Feature",
+      "id": "rl426mritc7nnt73tV0ZefeVxWlkkbQ4",
       "properties": {
-        "nombre": "Puesto 11",
+        "numero": 11,
         "giro": "Tacos de guiso",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -244,17 +255,18 @@
       }
     },
     {
-      "id": "PCXhY13WZBakJaEwbrUbMgK9Us0fh2XI",
       "type": "Feature",
+      "id": "PCXhY13WZBakJaEwbrUbMgK9Us0fh2XI",
       "properties": {
-        "nombre": "Puesto 12",
+        "numero": 12,
         "giro": "Tacos de mixiote",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -266,17 +278,18 @@
       }
     },
     {
-      "id": "g9xS1jENj9vqLbob68uqaHVEiqf48dNr",
       "type": "Feature",
+      "id": "g9xS1jENj9vqLbob68uqaHVEiqf48dNr",
       "properties": {
-        "nombre": "Puesto 13",
+        "numero": 13,
         "giro": "Tacos de asada",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Dejan basura",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -288,17 +301,18 @@
       }
     },
     {
-      "id": "G705qJXNoyBxRa1PeN2ZtOuemp4VfHyd",
       "type": "Feature",
+      "id": "G705qJXNoyBxRa1PeN2ZtOuemp4VfHyd",
       "properties": {
-        "nombre": "Puesto 14",
+        "numero": 14,
         "giro": "Pollos asados",
-        "organizacion": "Queretaro de Arteaga",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "queretaro-de-arteaga",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -310,17 +324,18 @@
       }
     },
     {
-      "id": "RtuYXfK3INSQS3rRlTGXRAkwUf9MKyhL",
       "type": "Feature",
+      "id": "RtuYXfK3INSQS3rRlTGXRAkwUf9MKyhL",
       "properties": {
-        "nombre": "Puesto 15",
+        "numero": 15,
         "giro": "Tacos de suadero",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
-        "dias": "Lunes a Viernes",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a viernes",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -332,17 +347,18 @@
       }
     },
     {
-      "id": "V7yOd7yoM86YDwrAq1gz9ejFKrihirCm",
       "type": "Feature",
+      "id": "V7yOd7yoM86YDwrAq1gz9ejFKrihirCm",
       "properties": {
-        "nombre": "Puesto 16",
+        "numero": 16,
         "giro": "Preparados",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -354,17 +370,18 @@
       }
     },
     {
-      "id": "Q3bJ8UeSoUNYfJaKdJGHOqeSRBCW9Hsn",
       "type": "Feature",
+      "id": "Q3bJ8UeSoUNYfJaKdJGHOqeSRBCW9Hsn",
       "properties": {
-        "nombre": "Puesto 17",
+        "numero": 17,
         "giro": "Pan casero",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -376,17 +393,18 @@
       }
     },
     {
-      "id": "ma02vmahu8fodkSHYdNNol8RLeFGZAEI",
       "type": "Feature",
+      "id": "ma02vmahu8fodkSHYdNNol8RLeFGZAEI",
       "properties": {
-        "nombre": "Puesto 18",
+        "numero": 18,
         "giro": "Tacos de canasta",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -398,17 +416,18 @@
       }
     },
     {
-      "id": "GQ5XJYVYozba85YAOk0QsQ8IrvteDhow",
       "type": "Feature",
+      "id": "GQ5XJYVYozba85YAOk0QsQ8IrvteDhow",
       "properties": {
-        "nombre": "Puesto 19",
+        "numero": 19,
         "giro": "Tacos de canasta",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -420,17 +439,18 @@
       }
     },
     {
-      "id": "8UyZyngQ6o7Xsmj4ZiOYg8vCYs23IJXU",
       "type": "Feature",
+      "id": "8UyZyngQ6o7Xsmj4ZiOYg8vCYs23IJXU",
       "properties": {
-        "nombre": "Puesto 20",
+        "numero": 20,
         "giro": "Tostadas y coctel",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -442,17 +462,18 @@
       }
     },
     {
-      "id": "CBi7aXMByeyKoUzY2qxzkffOkWnFJux3",
       "type": "Feature",
+      "id": "CBi7aXMByeyKoUzY2qxzkffOkWnFJux3",
       "properties": {
-        "nombre": "Puesto 21",
+        "numero": 21,
         "giro": "Tacos de canasta",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -464,17 +485,18 @@
       }
     },
     {
-      "id": "sVt8vXFylil8Qv3VJDoxnBboIGpFBIS4",
       "type": "Feature",
+      "id": "sVt8vXFylil8Qv3VJDoxnBboIGpFBIS4",
       "properties": {
-        "nombre": "Puesto 22",
+        "numero": 22,
         "giro": "Preparados y botana",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -486,17 +508,18 @@
       }
     },
     {
-      "id": "xX3nwmjiOXceMFMODnV0CvZhqbWXEdKt",
       "type": "Feature",
+      "id": "xX3nwmjiOXceMFMODnV0CvZhqbWXEdKt",
       "properties": {
-        "nombre": "Puesto 23",
+        "numero": 23,
         "giro": "Tamales",
-        "organizacion": "Ignacio Zaragoza",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "ignacio-zaragoza",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -508,17 +531,18 @@
       }
     },
     {
-      "id": "6BP1vhhz0WdXC1jv1CqiPGsxyZ0d1C0a",
       "type": "Feature",
+      "id": "6BP1vhhz0WdXC1jv1CqiPGsxyZ0d1C0a",
       "properties": {
-        "nombre": "Puesto 24",
+        "numero": 24,
         "giro": "Pollos asados",
-        "organizacion": "Queretaro de Arteaga",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "queretaro-de-arteaga",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -530,17 +554,18 @@
       }
     },
     {
-      "id": "GmZrWvsbL3xpJn9LGv9yvVtb604TwIPC",
       "type": "Feature",
+      "id": "GmZrWvsbL3xpJn9LGv9yvVtb604TwIPC",
       "properties": {
-        "nombre": "Puesto 25",
-        "giro": "Tacos de bisteck",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "numero": 25,
+        "giro": "Tacos de bistec",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -552,17 +577,18 @@
       }
     },
     {
-      "id": "MEXtzh5YiGB6rSkGQwEPAFunHlDRTPLm",
       "type": "Feature",
+      "id": "MEXtzh5YiGB6rSkGQwEPAFunHlDRTPLm",
       "properties": {
-        "nombre": "Puesto 26",
+        "numero": 26,
         "giro": "Crepas",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Obstruye cajon de estacionamiento",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Obstruye cajón de estacionamiento",
         "notas": ""
       },
       "geometry": {
@@ -574,17 +600,18 @@
       }
     },
     {
-      "id": "THdkvKAlvxeeHZzlkv5PLna0asP0tC9g",
       "type": "Feature",
+      "id": "THdkvKAlvxeeHZzlkv5PLna0asP0tC9g",
       "properties": {
-        "nombre": "Puesto 27",
+        "numero": 27,
         "giro": "Tacos",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "Obstruye cajon de estacionamiento",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Obstruye cajón de estacionamiento",
         "notas": ""
       },
       "geometry": {
@@ -596,17 +623,18 @@
       }
     },
     {
-      "id": "hVZn3vw9pJUy7naer99gK8ykntZA52DX",
       "type": "Feature",
+      "id": "hVZn3vw9pJUy7naer99gK8ykntZA52DX",
       "properties": {
-        "nombre": "Puesto 28",
+        "numero": 28,
         "giro": "Helados",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -618,17 +646,18 @@
       }
     },
     {
-      "id": "hybCZuLP23DOxqWo9BpmskaUUCsw4UJQ",
       "type": "Feature",
+      "id": "hybCZuLP23DOxqWo9BpmskaUUCsw4UJQ",
       "properties": {
-        "nombre": "Puesto 29",
+        "numero": 29,
         "giro": "Comida",
-        "organizacion": "Ignacio Zaragoza",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "ignacio-zaragoza",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -640,17 +669,18 @@
       }
     },
     {
-      "id": "bTX4xYfLVs1rjbNHr196I5LgKmfltPX3",
       "type": "Feature",
+      "id": "bTX4xYfLVs1rjbNHr196I5LgKmfltPX3",
       "properties": {
-        "nombre": "Puesto 30",
-        "giro": "Hotdos",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "numero": 30,
+        "giro": "Hot dogs",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -662,17 +692,18 @@
       }
     },
     {
-      "id": "4sUxp6dthkVLMimEL30GILimSgL21o7r",
       "type": "Feature",
+      "id": "4sUxp6dthkVLMimEL30GILimSgL21o7r",
       "properties": {
-        "nombre": "Puesto 31",
+        "numero": 31,
         "giro": "Elotes",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
-        "dias": "Lunes, miercoles, jueves, viernes y domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes, miércoles, jueves, viernes y domingo",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -684,17 +715,18 @@
       }
     },
     {
-      "id": "K9rUdeWQ5ORk9H1ZQzwEu9vzPWEGZX6c",
       "type": "Feature",
+      "id": "K9rUdeWQ5ORk9H1ZQzwEu9vzPWEGZX6c",
       "properties": {
-        "nombre": "Puesto 32",
+        "numero": 32,
         "giro": "Pollos asados",
-        "organizacion": "Queretaro de Arteaga",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "queretaro-de-arteaga",
         "dias": "Fines de semana",
-        "denuncia": "Deja basura",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Deja basura",
         "notas": ""
       },
       "geometry": {
@@ -706,17 +738,18 @@
       }
     },
     {
-      "id": "p76bdMXbsy7oRdpmQRCch6s1VggkIVre",
       "type": "Feature",
+      "id": "p76bdMXbsy7oRdpmQRCch6s1VggkIVre",
       "properties": {
-        "nombre": "Puesto 33",
+        "numero": 33,
         "giro": "Dulces",
-        "organizacion": "Ignacio Zaragoza",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "ignacio-zaragoza",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -728,17 +761,18 @@
       }
     },
     {
-      "id": "hjTXjD1HaEU6XQVsKLwQW6waxquukfbt",
       "type": "Feature",
+      "id": "hjTXjD1HaEU6XQVsKLwQW6waxquukfbt",
       "properties": {
-        "nombre": "Puesto 34",
+        "numero": 34,
         "giro": "Preparados",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "fetaq",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -750,17 +784,18 @@
       }
     },
     {
-      "id": "XLaSDAh9qoj0wuL0KlaS6tXXrAdA24Bu",
       "type": "Feature",
+      "id": "XLaSDAh9qoj0wuL0KlaS6tXXrAdA24Bu",
       "properties": {
-        "nombre": "Puesto 35",
+        "numero": 35,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -772,17 +807,18 @@
       }
     },
     {
-      "id": "ag65SwCxFIQ6KYDeH0dnPIDHAoL51U8d",
       "type": "Feature",
+      "id": "ag65SwCxFIQ6KYDeH0dnPIDHAoL51U8d",
       "properties": {
-        "nombre": "Puesto 36",
+        "numero": 36,
         "giro": "Muebles de madera",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "Excedido de metraje",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Excede el metraje",
         "notas": ""
       },
       "geometry": {
@@ -794,17 +830,18 @@
       }
     },
     {
-      "id": "H4vxCfb28jUSFjRJamv4TRQ4q4EC3dJ7",
       "type": "Feature",
+      "id": "H4vxCfb28jUSFjRJamv4TRQ4q4EC3dJ7",
       "properties": {
-        "nombre": "Puesto 37",
+        "numero": 37,
         "giro": "Tamales",
-        "organizacion": "Ignacio Zaragoza",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "ignacio-zaragoza",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -816,17 +853,18 @@
       }
     },
     {
-      "id": "htSYhbaHxw2uax602zZJj9pBtXlW2L8I",
       "type": "Feature",
+      "id": "htSYhbaHxw2uax602zZJj9pBtXlW2L8I",
       "properties": {
-        "nombre": "Puesto 38",
+        "numero": 38,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -838,17 +876,18 @@
       }
     },
     {
-      "id": "QHOZnIxRsl0OcvoP6VBPAhwgs2ViM3Kj",
       "type": "Feature",
+      "id": "QHOZnIxRsl0OcvoP6VBPAhwgs2ViM3Kj",
       "properties": {
-        "nombre": "Puesto 39",
+        "numero": 39,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -860,17 +899,18 @@
       }
     },
     {
-      "id": "PQeRSpfD9gQxpVaUQncfr7oOZN786svz",
       "type": "Feature",
+      "id": "PQeRSpfD9gQxpVaUQncfr7oOZN786svz",
       "properties": {
-        "nombre": "Puesto 40",
+        "numero": 40,
         "giro": "Tacos de suadero",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 15:00 a 23:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "15:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -882,17 +922,18 @@
       }
     },
     {
-      "id": "NKng8peeR2JJbrh1fizw8BcntO1nMoMK",
       "type": "Feature",
+      "id": "NKng8peeR2JJbrh1fizw8BcntO1nMoMK",
       "properties": {
-        "nombre": "Puesto 41",
+        "numero": 41,
         "giro": "Tacos de canasta",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -904,17 +945,18 @@
       }
     },
     {
-      "id": "QtW2AiqzQrxiziVrRiyffzNyfIY5C9z4",
       "type": "Feature",
+      "id": "QtW2AiqzQrxiziVrRiyffzNyfIY5C9z4",
       "properties": {
-        "nombre": "Puesto 42",
+        "numero": 42,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -926,17 +968,18 @@
       }
     },
     {
-      "id": "EYe5t8qzGfFgdCRdcGj92uD9EMMiwBKC",
       "type": "Feature",
+      "id": "EYe5t8qzGfFgdCRdcGj92uD9EMMiwBKC",
       "properties": {
-        "nombre": "Puesto 43",
+        "numero": 43,
         "giro": "Gorditas de guiso",
-        "organizacion": "28 de Octubre",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "28-de-octubre",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -948,17 +991,18 @@
       }
     },
     {
-      "id": "ry1xxPhfi6GmxtzyxPIS5fnyAXsTKyQT",
       "type": "Feature",
+      "id": "ry1xxPhfi6GmxtzyxPIS5fnyAXsTKyQT",
       "properties": {
-        "nombre": "Puesto 44",
+        "numero": 44,
         "giro": "Nieves",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -970,17 +1014,18 @@
       }
     },
     {
-      "id": "8OdiNcpk0iswTBtSeymasL74CtFi855z",
       "type": "Feature",
+      "id": "8OdiNcpk0iswTBtSeymasL74CtFi855z",
       "properties": {
-        "nombre": "Puesto 45",
+        "numero": 45,
         "giro": "Elotes",
-        "organizacion": "28 de Octubre",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "28-de-octubre",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -992,17 +1037,18 @@
       }
     },
     {
-      "id": "tb7QQHQ1GhzwSWzHOaAft0I62DwsviZE",
       "type": "Feature",
+      "id": "tb7QQHQ1GhzwSWzHOaAft0I62DwsviZE",
       "properties": {
-        "nombre": "Puesto 46",
+        "numero": 46,
         "giro": "Comida",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1014,17 +1060,18 @@
       }
     },
     {
-      "id": "xFghb0IZQQmGAhtasVBEKsdHMVhwrEgY",
       "type": "Feature",
+      "id": "xFghb0IZQQmGAhtasVBEKsdHMVhwrEgY",
       "properties": {
-        "nombre": "Puesto 47",
+        "numero": 47,
         "giro": "Aguas y fruta",
-        "organizacion": "Ignacio Zaragoza",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "ignacio-zaragoza",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1036,17 +1083,18 @@
       }
     },
     {
-      "id": "EYOW6FUFA3ksulu72qOfOtipF9jrwugF",
       "type": "Feature",
+      "id": "EYOW6FUFA3ksulu72qOfOtipF9jrwugF",
       "properties": {
-        "nombre": "Puesto 48",
+        "numero": 48,
         "giro": "Carnitas",
-        "organizacion": "Desconocido",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1058,17 +1106,18 @@
       }
     },
     {
-      "id": "jN3jnftUni7vhUujPnsfRZVxfFm0steK",
       "type": "Feature",
+      "id": "jN3jnftUni7vhUujPnsfRZVxfFm0steK",
       "properties": {
-        "nombre": "Puesto 49",
+        "numero": 49,
         "giro": "Pollos de penca",
-        "organizacion": "Desconocido",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1080,17 +1129,18 @@
       }
     },
     {
-      "id": "jVMXvqAcLLPkxTvDYiEW72NLnG0khYmb",
       "type": "Feature",
+      "id": "jVMXvqAcLLPkxTvDYiEW72NLnG0khYmb",
       "properties": {
-        "nombre": "Puesto 50",
+        "numero": 50,
         "giro": "Menudo",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Domingo",
-        "denuncia": "Excedido de metraje",
+        "organizacion": "fecopse",
+        "dias": "Domingos",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Excede el metraje",
         "notas": ""
       },
       "geometry": {
@@ -1102,17 +1152,18 @@
       }
     },
     {
-      "id": "8llVmwp3daytzO1FOaROW3XIZLK8XgXN",
       "type": "Feature",
+      "id": "8llVmwp3daytzO1FOaROW3XIZLK8XgXN",
       "properties": {
-        "nombre": "Puesto 51",
+        "numero": 51,
         "giro": "Papas fritas",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fetaq",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1124,17 +1175,18 @@
       }
     },
     {
-      "id": "eCLYYQX4Fntt8aZUODGRRh2qjQsk8gih",
       "type": "Feature",
+      "id": "eCLYYQX4Fntt8aZUODGRRh2qjQsk8gih",
       "properties": {
-        "nombre": "Puesto 52",
+        "numero": 52,
         "giro": "Tacos de cecina",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1146,17 +1198,18 @@
       }
     },
     {
-      "id": "TkuYv3RBxZ6sljumrtXBCcfiOLvmtm8W",
       "type": "Feature",
+      "id": "TkuYv3RBxZ6sljumrtXBCcfiOLvmtm8W",
       "properties": {
-        "nombre": "Puesto 53",
+        "numero": 53,
         "giro": "Flores",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 23:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "23:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1168,17 +1221,18 @@
       }
     },
     {
-      "id": "XVzENSc75Z8MHrYChDJPfa5G8z9EmnGc",
       "type": "Feature",
+      "id": "XVzENSc75Z8MHrYChDJPfa5G8z9EmnGc",
       "properties": {
-        "nombre": "Puesto 54",
+        "numero": 54,
         "giro": "Tacos de canasta",
-        "organizacion": "FETAQ",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fetaq",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1190,17 +1244,18 @@
       }
     },
     {
-      "id": "UQvFECRyp03BGh4ag9QcxzTaXxMFBaIs",
       "type": "Feature",
+      "id": "UQvFECRyp03BGh4ag9QcxzTaXxMFBaIs",
       "properties": {
-        "nombre": "Puesto 55",
+        "numero": 55,
         "giro": "Hamburguesas",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1212,17 +1267,18 @@
       }
     },
     {
-      "id": "WrzC4jml3FHEZh2Y3fcGJAhWMG3qCVTT",
       "type": "Feature",
+      "id": "WrzC4jml3FHEZh2Y3fcGJAhWMG3qCVTT",
       "properties": {
-        "nombre": "Puesto 56",
+        "numero": 56,
         "giro": "Elotes cocidos",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Fines de semana",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1234,17 +1290,18 @@
       }
     },
     {
-      "id": "NAEHjflG0AmKghwzSHo0Y7Sm61Rga2B6",
       "type": "Feature",
+      "id": "NAEHjflG0AmKghwzSHo0Y7Sm61Rga2B6",
       "properties": {
-        "nombre": "Puesto 57",
+        "numero": 57,
         "giro": "Elotes",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Domingo",
-        "denuncia": "",
+        "organizacion": "fecopse",
+        "dias": "Lunes a domingo",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1256,17 +1313,18 @@
       }
     },
     {
-      "id": "mNl6YHbdPlnXOOLjFvqZYSlJtGY6SqoU",
       "type": "Feature",
+      "id": "mNl6YHbdPlnXOOLjFvqZYSlJtGY6SqoU",
       "properties": {
-        "nombre": "Puesto 58",
+        "numero": 58,
         "giro": "Carnitas",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1278,17 +1336,18 @@
       }
     },
     {
-      "id": "NXvAiSQyNHIxmTx6wIByPosoiZR7mT6a",
       "type": "Feature",
+      "id": "NXvAiSQyNHIxmTx6wIByPosoiZR7mT6a",
       "properties": {
-        "nombre": "Puesto 59",
-        "giro": "Tacos de bisteck",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "numero": 59,
+        "giro": "Tacos de bistec",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1300,17 +1359,18 @@
       }
     },
     {
-      "id": "IimOCSe5JxPmET2WvCFHli2LyiVXjeC4",
       "type": "Feature",
+      "id": "IimOCSe5JxPmET2WvCFHli2LyiVXjeC4",
       "properties": {
-        "nombre": "Puesto 60",
+        "numero": 60,
         "giro": "Tacos de chorizo",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1322,17 +1382,18 @@
       }
     },
     {
-      "id": "q98HbADguXEwldLYBMyFR6odhSWjndxN",
       "type": "Feature",
+      "id": "q98HbADguXEwldLYBMyFR6odhSWjndxN",
       "properties": {
-        "nombre": "Puesto 61",
-        "giro": "Gordias estilo Colon",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "numero": 61,
+        "giro": "Gorditas estilo Colón",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1344,17 +1405,18 @@
       }
     },
     {
-      "id": "XiyOPn9GM1dSsR8rhGjs24IDVgMC5fkf",
       "type": "Feature",
+      "id": "XiyOPn9GM1dSsR8rhGjs24IDVgMC5fkf",
       "properties": {
-        "nombre": "Puesto 62",
+        "numero": 62,
         "giro": "Chilaquiles",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1366,17 +1428,18 @@
       }
     },
     {
-      "id": "g2dTQMAHRx6LIPCx5tSLoFyDPI1zudNO",
       "type": "Feature",
+      "id": "g2dTQMAHRx6LIPCx5tSLoFyDPI1zudNO",
       "properties": {
-        "nombre": "Puesto 63",
+        "numero": 63,
         "giro": "Aguas y fruta",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1388,17 +1451,18 @@
       }
     },
     {
-      "id": "BW4QVe3yrtYuwJtHw65v9mFZ8OFb4xnX",
       "type": "Feature",
+      "id": "BW4QVe3yrtYuwJtHw65v9mFZ8OFb4xnX",
       "properties": {
-        "nombre": "Puesto 64",
+        "numero": 64,
         "giro": "Postres",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1410,17 +1474,18 @@
       }
     },
     {
-      "id": "PHOeJFZi2MZaj9qalMHuQUsi7DHu78pS",
       "type": "Feature",
+      "id": "PHOeJFZi2MZaj9qalMHuQUsi7DHu78pS",
       "properties": {
-        "nombre": "Puesto 65",
+        "numero": 65,
         "giro": "Tacos de barbacoa",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1432,17 +1497,18 @@
       }
     },
     {
-      "id": "Bg5FXmleK2DhWhBd3kBOACME3Rbn1He5",
       "type": "Feature",
+      "id": "Bg5FXmleK2DhWhBd3kBOACME3Rbn1He5",
       "properties": {
-        "nombre": "Puesto 66",
+        "numero": 66,
         "giro": "Hamburguesas",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1454,17 +1520,18 @@
       }
     },
     {
-      "id": "8xofmQpDxTUSa3ZOz0L0aY7U3WpTpVxS",
       "type": "Feature",
+      "id": "8xofmQpDxTUSa3ZOz0L0aY7U3WpTpVxS",
       "properties": {
-        "nombre": "Puesto 67",
+        "numero": 67,
         "giro": "Desayunos",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1476,17 +1543,18 @@
       }
     },
     {
-      "id": "cO1tdAANhhEv5NtYwjGn8USkqzDgyTZN",
       "type": "Feature",
+      "id": "cO1tdAANhhEv5NtYwjGn8USkqzDgyTZN",
       "properties": {
-        "nombre": "Puesto 68",
+        "numero": 68,
         "giro": "Tamales",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
+        "organizacion": "fecopse",
         "dias": "Sábados",
-        "denuncia": "",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1498,17 +1566,18 @@
       }
     },
     {
-      "id": "RryuBC4gIW10faFW59htQwH2EUIkn6As",
       "type": "Feature",
+      "id": "RryuBC4gIW10faFW59htQwH2EUIkn6As",
       "properties": {
-        "nombre": "Puesto 69",
+        "numero": 69,
         "giro": "Barbacoa",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Domingo",
-        "denuncia": "Excedido de metraje",
+        "organizacion": "fecopse",
+        "dias": "Domingos",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "Excede el metraje",
         "notas": ""
       },
       "geometry": {
@@ -1520,17 +1589,18 @@
       }
     },
     {
-      "id": "b6IjT7TPlzPKVKiyEhB8vA5XrrcAGloH",
       "type": "Feature",
+      "id": "b6IjT7TPlzPKVKiyEhB8vA5XrrcAGloH",
       "properties": {
-        "nombre": "Puesto 70",
+        "numero": 70,
         "giro": "Gorditas y tacos de guisado",
-        "organizacion": "Francisco Villa",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Sábado",
-        "denuncia": "",
+        "organizacion": "francisco-villa",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1542,17 +1612,18 @@
       }
     },
     {
-      "id": "NJqmZ3iE27aEiRDqgnaIbNhZJeIHVtBz",
       "type": "Feature",
+      "id": "NJqmZ3iE27aEiRDqgnaIbNhZJeIHVtBz",
       "properties": {
-        "nombre": "Puesto 71",
+        "numero": 71,
         "giro": "Chilaquiles",
-        "organizacion": "Francisco Villa",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Sábado",
-        "denuncia": "",
+        "organizacion": "francisco-villa",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1564,17 +1635,18 @@
       }
     },
     {
-      "id": "un15WwBOiqIEmpeVAQbsxnkpn967Txa5",
       "type": "Feature",
+      "id": "un15WwBOiqIEmpeVAQbsxnkpn967Txa5",
       "properties": {
-        "nombre": "Puesto 72",
-        "giro": "Tacos de bisteck y chorizo",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Sábado",
-        "denuncia": "",
+        "numero": 72,
+        "giro": "Tacos de bistec y chorizo",
+        "organizacion": "fecopse",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1586,17 +1658,18 @@
       }
     },
     {
-      "id": "svTMNo4X4pD2xKmhbea3NYcchZMiKGrl",
       "type": "Feature",
+      "id": "svTMNo4X4pD2xKmhbea3NYcchZMiKGrl",
       "properties": {
-        "nombre": "Puesto 73",
-        "giro": "DEsayunos",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Sábado",
-        "denuncia": "",
+        "numero": 73,
+        "giro": "Desayunos",
+        "organizacion": "fecopse",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {
@@ -1608,17 +1681,18 @@
       }
     },
     {
-      "id": "wHRqQaT6Jzu6Hm9VPtExpEkjxLXMhMTc",
       "type": "Feature",
+      "id": "wHRqQaT6Jzu6Hm9VPtExpEkjxLXMhMTc",
       "properties": {
-        "nombre": "Puesto 74",
-        "giro": "Tacos de de guiso",
-        "organizacion": "FECOPSE",
-        "tipo": "puesto",
-        "horario": "De 7:00 a 15:00 hrs",
-        "dias": "Lunes a Sábado",
-        "denuncia": "",
+        "numero": 74,
+        "giro": "Tacos de guiso",
+        "organizacion": "fecopse",
+        "dias": "Lunes a sábado",
+        "hora_inicio": "07:00",
+        "hora_fin": "15:00",
         "estatus": "habilitado",
+        "fecha_baja": "",
+        "incidencia": "",
         "notas": ""
       },
       "geometry": {

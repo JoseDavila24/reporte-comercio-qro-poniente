@@ -7,70 +7,160 @@ predios propuestos para reubicación.
 
 ## Contenido del reporte
 
-- **Resumen**: indicadores clave, zonas de atención, puestos por organización,
-  problemáticas comunes y predios propuestos para reubicación.
-- **Ficha**: datos de cada polígono (operación, problemáticas, quejas con folio,
-  acciones, evidencia fotográfica).
-- **Capas**: mostrar u ocultar polígonos y filtrar puestos por organización o
-  por incidencia.
+- **Resumen**: indicadores clave, zonas de atención, puestos por organización y
+  predios propuestos para reubicación.
+- **Ficha**: datos de cada polígono o puesto seleccionado.
+- **Capas**: mostrar u ocultar polígonos y filtrar puestos por organización,
+  estatus o incidencia.
 - **Imprimir / PDF**: versión imprimible del resumen y el mapa.
 
-Todos los indicadores se calculan a partir de los archivos GeoJSON
-(`src/utils/indicadores.js`); al actualizar los datos, el resumen se actualiza solo.
+Todos los indicadores se calculan a partir de los datos
+(`src/utils/indicadores.js`); al actualizarlos, el resumen se actualiza solo.
 
 ## Datos
 
+`src/data/` es la fuente de verdad del reporte. Todo lo que se edita está ahí:
+
 | Archivo | Contenido |
 |---|---|
-| `src/data/corredor-penaflor.geojson` | Predio municipal ocupado |
-| `src/data/tianguis-cercanos.geojson` | Tianguis cercanos |
-| `src/data/propuesta-reubicacion.geojson` | Predios propuestos para reubicación |
-| `src/data/puestos-via-publica.geojson` | Puestos (giro, organización, horario, incidencia) |
-| `src/data/problematicas-comunes.json` | Catálogo de problemáticas comunes y sus notas |
+| `reporte.json` | Datos del documento: fecha de corte, elaboró, fuente |
+| `organizaciones.json` | Catálogo de organizaciones |
+| `predio-ocupado.geojson` | Predio municipal ocupado (Corredor Peñaflor) |
+| `tianguis.geojson` | Tianguis cercanos |
+| `predios-reubicacion.geojson` | Predios propuestos para reubicación |
+| `puestos.geojson` | Puestos en vía pública |
 
-### Actualización mensual de puestos
+### Reglas
 
-Cada puesto en `puestos-via-publica.geojson` lleva estos campos:
+- Cada archivo define qué son sus elementos: no hay campo `tipo`.
+- Todos los elementos de un archivo llevan **los mismos campos**. Un dato que
+  no se tiene se deja vacío, nunca se borra el campo: texto `""`, lista `[]`,
+  número `null`.
+- Cada elemento de un `.geojson` tiene un `id` único (geojson.io lo genera).
+- Claves en español, en minúsculas, sin acentos y con guion bajo; la unidad va
+  en el nombre (`superficie_m2`).
+- Horas en formato 24 h (`"07:00"`); meses como `"AAAA-MM"` (`"2026-11"`).
+
+### Validación
+
+```bash
+npm run validar
+```
+
+Revisa todos los archivos contra los esquemas de abajo: campos faltantes o de
+más, tipos, formatos de hora y mes, organizaciones que no existen en el
+catálogo, `id` y `numero` repetidos y polígonos abiertos. Indica el archivo, el
+elemento y el campo de cada error. Corre automáticamente antes de
+`npm run dev` y `npm run build`, así que la página no se genera con datos
+inválidos.
+
+### `reporte.json`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `tipo_documento`, `titulo`, `zona`, `municipio` | texto | Encabezado del reporte |
+| `fecha_corte` | texto | Mes o fecha de los datos, p. ej. `"Diciembre 2026"` |
+| `elaboro` | texto | Área o dependencia responsable |
+| `fuente` | texto | Origen de los datos |
+
+Los campos vacíos no se muestran.
+
+### `organizaciones.json`
 
 ```json
-"estatus": "habilitado",
-"notas": ""
+{ "id": "fecopse", "nombre": "FECOPSE", "color": "#1e3a8a" }
 ```
 
-- **Puesto que ya no se instala:** cambia `estatus` a `"deshabilitado"` y escribe
-  en `notas` el motivo, en una o dos líneas (p. ej. `"Retirado en operativo de
-  noviembre 2026"`). No lo borres: se queda en el mapa con el ícono tachado como
-  registro de que ahí hubo un puesto, y deja de contarse en los indicadores.
-- **Puesto nuevo:** agrégalo con los mismos campos que los demás. Si le falta
-  `estatus`, se considera habilitado.
-- Actualiza la **fecha de corte** en `src/config/reporte.js`.
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `id` | texto | Minúsculas, sin acentos ni espacios. Es lo que se escribe en `organizacion` |
+| `nombre` | texto | Cómo se muestra |
+| `color` | texto | Color hexadecimal en el mapa y la leyenda |
 
-### Problemáticas comunes
+### `puestos.geojson`
 
-`src/data/problematicas-comunes.json` agrupa las incidencias de los puestos
-(campo `denuncia`) en problemáticas comunes. Cada una tiene:
+```json
+{
+  "type": "Feature",
+  "id": "EgfIujXNtr5a8DIhv5Ou6mKLT7PDgc8e",
+  "properties": {
+    "numero": 1,
+    "giro": "Tacos de mixiote",
+    "organizacion": "fetaq",
+    "dias": "Lunes a domingo",
+    "hora_inicio": "07:00",
+    "hora_fin": "15:00",
+    "estatus": "habilitado",
+    "fecha_baja": "",
+    "incidencia": "",
+    "notas": ""
+  },
+  "geometry": { "type": "Point", "coordinates": [-100.49996, 20.63925] }
+}
+```
 
-- `titulo`: cómo aparece en el reporte.
-- `palabras_clave`: si el texto de `denuncia` de un puesto contiene alguna, se
-  cuenta en esta problemática (p. ej. `"basura"` agrupa "Deja basura" y "Dejan basura").
-- `nota`: descripción detallada de la problemática; se muestra debajo del título.
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `numero` | entero | Número del puesto, único. Se muestra como "Puesto 1" |
+| `giro` | texto | Qué vende |
+| `organizacion` | texto | `id` de `organizaciones.json`; `""` = sin identificar |
+| `dias` | texto | Días de instalación, p. ej. `"Lunes a domingo"`, `"Fines de semana"` |
+| `hora_inicio`, `hora_fin` | texto | `"HH:MM"` en 24 h |
+| `estatus` | texto | `"habilitado"` o `"deshabilitado"` |
+| `fecha_baja` | texto | Mes en que se deshabilitó (`"2026-11"`). Obligatorio si está deshabilitado, vacío si está habilitado |
+| `incidencia` | texto | Incidencia registrada; `""` si no tiene |
+| `notas` | texto | Nota breve, p. ej. el motivo del retiro |
 
-Una incidencia que no coincide con ninguna aparece en la lista con su texto tal cual.
+### `predio-ocupado.geojson` y `tianguis.geojson`
 
-### Organizaciones
+Ambos usan el mismo esquema de zona; la geometría es un `Polygon`.
 
-Las organizaciones, sus nombres y colores están en `src/utils/catalogos.js`. Un
-puesto cuya organización no esté en el catálogo se cuenta como "Sin identificar".
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `nombre` | texto | Nombre de la zona |
+| `organizacion` | texto | `id` de `organizaciones.json`; `""` = sin identificar |
+| `ubicacion` | texto | Dirección o referencia |
+| `superficie_m2` | número o `null` | Superficie en m² |
+| `descripcion` | texto | Descripción general |
+| `operacion` | texto | Días, horarios y actividades. Admite saltos de línea (`\n`) |
+| `contacto` | texto | Responsables y teléfonos |
+| `fotos_url` | texto | Enlace a la evidencia fotográfica |
+| `problematicas` | lista de textos | Problemáticas documentadas |
+| `quejas` | lista | Quejas con folio: `[{ "folio": "VP/609/2025", "tipo": "Queja ciudadana" }]` |
+| `acciones` | lista de textos | Medidas implementadas |
+| `evaluacion` | texto | Evaluación del estado actual |
 
-## Estructura
+### `predios-reubicacion.geojson`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `nombre` | texto | p. ej. `"Predio 1"` |
+| `ubicacion` | texto | Dirección o referencia |
+| `superficie_m2` | número o `null` | Superficie en m² |
+| `medidas` | texto | p. ej. `"15 × 139 m"`; `""` si no se conocen |
+| `fotos_url` | texto | Enlace a la evidencia fotográfica |
+
+## Actualización mensual
+
+1. **Puesto que ya no se instala:** cambia `estatus` a `"deshabilitado"`,
+   escribe el mes en `fecha_baja` y el motivo en `notas`. No lo borres: se queda
+   en el mapa con el ícono tachado como registro de que ahí hubo un puesto, y
+   deja de contarse en los indicadores.
+2. **Puesto nuevo:** copia uno existente, cambia `id`, `numero`, coordenadas y
+   datos.
+3. **Incidencia:** escríbela en `incidencia`; bórrala (`""`) cuando ya no aplique.
+4. Actualiza `fecha_corte` en `reporte.json`.
+5. Corre `npm run validar`.
+
+## Estructura del código
 
 ```
+scripts/validar-datos.js    Validador de src/data
 src/
-├── config/reporte.js       Fecha de corte, área responsable y fuente
-├── data/                   GeoJSON, catálogo de problemáticas e index.js que los carga
+├── data/                   Fuente de verdad (ver arriba) e index.js que la carga
 ├── utils/
-│   ├── catalogos.js        Organizaciones y capas de polígonos (colores y etiquetas)
-│   ├── indicadores.js      Cálculo de todos los indicadores del resumen
+│   ├── catalogos.js        Organizaciones y capas: colores y etiquetas
+│   ├── indicadores.js      Cálculo de los indicadores del resumen
 │   └── iconoPuesto.js      Ícono de local de los puestos
 └── components/
     ├── Encabezado.jsx
@@ -82,7 +172,8 @@ src/
 
 ```bash
 npm install
-npm run dev      # servidor local
-npm run build    # versión de producción en dist/
+npm run dev       # servidor local (valida los datos antes)
+npm run build     # versión de producción en dist/ (valida los datos antes)
+npm run validar   # sólo validar los datos
 npm run lint
 ```

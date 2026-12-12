@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import { MapContainer, TileLayer, GeoJSON, Marker, Tooltip, LayersControl, ScaleControl, useMap } from 'react-leaflet'
 import { POLIGONOS, PUESTOS } from '../../data'
-import { CAPAS_POLIGONO, organizacionDe, tipoDe } from '../../utils/catalogos'
+import { CAPAS_POLIGONO, capaVisualDe, organizacionDe } from '../../utils/catalogos'
 import { estaHabilitado, tieneIncidencia } from '../../utils/indicadores'
 import { htmlIconoPuesto } from '../../utils/iconoPuesto'
 
@@ -22,7 +22,7 @@ const MAPAS_BASE = [
 // Encuadre que abarca todos los elementos del reporte
 const LIMITES = L.geoJSON({
   type: 'FeatureCollection',
-  features: [...Object.values(POLIGONOS).flatMap(c => c.features), ...PUESTOS],
+  features: [...Object.values(POLIGONOS).flat(), ...PUESTOS],
 }).getBounds()
 const MARGEN_ENCUADRE = { padding: [24, 24] }
 
@@ -39,7 +39,7 @@ const TAM_ICONO = 26
 const TAM_ICONO_SELECCIONADO = 34
 
 function estiloPoligono(feature, estado) {
-  const { color, punteado } = tipoDe(feature)
+  const { color, punteado } = capaVisualDe(feature)
   return {
     color,
     fillColor:   color,
@@ -140,7 +140,7 @@ function iconoPuesto(opciones) {
 
 function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
   const [lng, lat] = feature.geometry.coordinates
-  const { giro, nombre } = feature.properties
+  const { giro } = feature.properties
   const habilitado = estaHabilitado(feature)
   const icono = iconoPuesto({
     color: organizacionDe(feature).color,
@@ -158,7 +158,7 @@ function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
       eventHandlers={{ click: () => onSeleccionar(feature) }}
     >
       <Tooltip direction="top" offset={[0, -14]}>
-        <span className="font-medium">{giro || nombre}</span>
+        <span className="font-medium">{giro}</span>
         {!habilitado && <span className="text-slate-500"> · deshabilitado</span>}
       </Tooltip>
     </Marker>
@@ -167,7 +167,7 @@ function MarcadorPuesto({ feature, seleccionado, onSeleccionar }) {
 
 function puestoVisible(puesto, filtros) {
   const { habilitados, deshabilitados, soloIncidencias, organizaciones } = filtros
-  if (!organizaciones.has(organizacionDe(puesto).clave)) return false
+  if (!organizaciones.has(organizacionDe(puesto).id)) return false
   if (!estaHabilitado(puesto)) return deshabilitados
   return habilitados && (!soloIncidencias || tieneIncidencia(puesto))
 }

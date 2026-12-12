@@ -1,4 +1,4 @@
-import { tipoDe } from '../../utils/catalogos'
+import { capaVisualDe, organizacionDe } from '../../utils/catalogos'
 import { num } from '../../utils/indicadores'
 import { Seccion, Etiqueta, CabeceraFicha, ListaDatos } from './ui'
 
@@ -17,17 +17,18 @@ function ListaMarcada({ items, marca, claseMarca }) {
 
 export default function FichaPoligono({ feature, onCerrar }) {
   const p = feature.properties
-  const tipo = tipoDe(feature)
+  const capa = capaVisualDe(feature)
+  // Las zonas y los predios de reubicación comparten esta ficha; los campos
+  // que un archivo no tiene simplemente no se muestran.
   const problematicas = p.problematicas ?? []
-  const quejas = p.denuncias ?? []
-  const medidas = p.estado_actual?.medidas_implementadas ?? []
-  const evaluacion = p.estado_actual?.evaluacion
+  const quejas = p.quejas ?? []
+  const acciones = p.acciones ?? []
 
   const datos = [
-    ['Organización', p.organizacion],
+    ['Organización', p.organizacion && organizacionDe(feature).nombre],
     ['Ubicación', p.ubicacion],
-    ['Superficie', p.metros_cuadrados != null && `${num(p.metros_cuadrados)} m²`],
-    ['Medidas', p.dimensiones],
+    ['Superficie', p.superficie_m2 != null && `${num(p.superficie_m2)} m²`],
+    ['Medidas', p.medidas],
     ['Contacto', p.contacto],
   ]
 
@@ -35,7 +36,7 @@ export default function FichaPoligono({ feature, onCerrar }) {
     <div>
       <CabeceraFicha titulo={p.nombre} onCerrar={onCerrar}>
         <div className="mt-2 flex flex-wrap gap-1">
-          <Etiqueta color={tipo.color}>{tipo.corta}</Etiqueta>
+          <Etiqueta color={capa.color}>{capa.corta}</Etiqueta>
           {quejas.length > 0 && <Etiqueta tono="alerta">{quejas.length} quejas con folio</Etiqueta>}
         </div>
         {p.descripcion && <p className="mt-3 text-sm text-slate-700 leading-relaxed">{p.descripcion}</p>}
@@ -47,9 +48,9 @@ export default function FichaPoligono({ feature, onCerrar }) {
         </Seccion>
       )}
 
-      {p.horario && (
+      {p.operacion && (
         <Seccion titulo="Operación">
-          <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">{p.horario}</p>
+          <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">{p.operacion}</p>
         </Seccion>
       )}
 
@@ -80,17 +81,17 @@ export default function FichaPoligono({ feature, onCerrar }) {
         </Seccion>
       )}
 
-      {(medidas.length > 0 || evaluacion) && (
+      {(acciones.length > 0 || p.evaluacion) && (
         <Seccion titulo="Acciones y evaluación">
-          {medidas.length > 0 && <ListaMarcada items={medidas} marca="✓" claseMarca="text-green-700" />}
-          {evaluacion && <p className="mt-2 text-sm text-slate-800 leading-relaxed">{evaluacion}</p>}
+          {acciones.length > 0 && <ListaMarcada items={acciones} marca="✓" claseMarca="text-green-700" />}
+          {p.evaluacion && <p className="mt-2 text-sm text-slate-800 leading-relaxed">{p.evaluacion}</p>}
         </Seccion>
       )}
 
-      {p.imagen_url && (
+      {p.fotos_url && (
         <div className="px-5 py-4 print:hidden">
           <a
-            href={p.imagen_url}
+            href={p.fotos_url}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full rounded-md border border-slate-300 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"

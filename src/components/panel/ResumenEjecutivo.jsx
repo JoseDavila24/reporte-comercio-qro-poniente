@@ -1,6 +1,6 @@
-import { tipoDe } from '../../utils/catalogos'
+import { capaVisualDe } from '../../utils/catalogos'
 import { INDICADORES as I, num, pct } from '../../utils/indicadores'
-import { REPORTE } from '../../config/reporte'
+import { REPORTE } from '../../data'
 import BarrasHorizontales from './BarrasHorizontales'
 import { Seccion, Indicador, Etiqueta } from './ui'
 
@@ -19,9 +19,9 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
       <Seccion titulo="Zonas de atención" nota="Ordenadas por número de quejas y problemáticas documentadas. Selecciona una para ver su ficha.">
         <ul className="divide-y divide-slate-100 -mx-2">
           {I.zonasAtencion.map(z => {
-            const tipo = tipoDe(z.feature)
+            const capa = capaVisualDe(z.feature)
             return (
-              <li key={z.nombre}>
+              <li key={z.feature.id}>
                 <button
                   type="button"
                   onClick={() => onSeleccionar(z.feature)}
@@ -30,7 +30,7 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-slate-900 leading-snug">{z.nombre}</span>
                     <span className="mt-1 inline-flex">
-                      <Etiqueta color={tipo.color}>{tipo.corta}</Etiqueta>
+                      <Etiqueta color={capa.color}>{capa.corta}</Etiqueta>
                     </span>
                   </span>
                   <span className="text-right text-[11px] text-slate-500 leading-tight flex-shrink-0 tabular-nums">
@@ -54,56 +54,35 @@ export default function ResumenEjecutivo({ onSeleccionar }) {
         />
       </Seccion>
 
-      <Seccion
-        titulo="Problemáticas comunes en puestos"
-        nota={`${num(I.puestosConIncidencia)} de ${num(I.puestosHabilitados)} puestos habilitados tienen al menos una incidencia registrada.`}
-      >
-        <ol className="space-y-3">
-          {I.problematicasComunes.map((x, i) => (
-            <li key={x.titulo} className="flex gap-3">
-              <span className="flex-shrink-0 w-5 h-5 rounded-full bg-red-50 text-red-800 text-[11px] font-semibold flex items-center justify-center tabular-nums">
-                {i + 1}
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-sm font-medium text-slate-900 leading-snug">{x.titulo}</p>
-                  <p className="flex-shrink-0 text-xs text-slate-500 tabular-nums">
-                    {x.puestos} {x.puestos === 1 ? 'puesto' : 'puestos'}
-                  </p>
-                </div>
-                {x.nota && <p className="mt-1 text-sm text-slate-700 leading-relaxed">{x.nota}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Seccion>
-
       <Seccion titulo="Alternativas de reubicación" nota="Selecciona un predio para ubicarlo en el mapa.">
         <ul className="divide-y divide-slate-100 -mx-2">
-          {I.predios.map(p => (
-            <li key={p.nombre} className="flex items-center justify-between gap-3 px-2 py-2">
-              <button
-                type="button"
-                onClick={() => onSeleccionar(p.feature)}
-                className="text-left text-sm font-medium text-slate-900 hover:underline cursor-pointer"
-              >
-                {p.nombre}
-              </button>
-              <span className="flex items-center gap-4 flex-shrink-0">
-                {p.m2 != null && <span className="text-sm tabular-nums text-slate-900">{num(p.m2)} m²</span>}
-                {p.enlace && (
-                  <a
-                    href={p.enlace}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-slate-600 underline hover:text-slate-900 print:hidden"
-                  >
-                    Ver fotos ↗
-                  </a>
-                )}
-              </span>
-            </li>
-          ))}
+          {I.prediosReubicacion.map(predio => {
+            const { nombre, superficie_m2: m2, fotos_url: fotos } = predio.properties
+            return (
+              <li key={predio.id} className="flex items-center justify-between gap-3 px-2 py-2">
+                <button
+                  type="button"
+                  onClick={() => onSeleccionar(predio)}
+                  className="text-left text-sm font-medium text-slate-900 hover:underline cursor-pointer"
+                >
+                  {nombre}
+                </button>
+                <span className="flex items-center gap-4 flex-shrink-0">
+                  {m2 != null && <span className="text-sm tabular-nums text-slate-900">{num(m2)} m²</span>}
+                  {fotos && (
+                    <a
+                      href={fotos}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-slate-600 underline hover:text-slate-900 print:hidden"
+                    >
+                      Ver fotos ↗
+                    </a>
+                  )}
+                </span>
+              </li>
+            )
+          })}
         </ul>
       </Seccion>
 
